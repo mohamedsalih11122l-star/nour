@@ -1,0 +1,1780 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#081512">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="description" content="رفيقك اليومي للذكر والحديث ومواقيت الصلاة في مدينتك">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="نور | رفيقك الإيماني">
+  <meta property="og:description" content="أذكار مسموعة، أحاديث وقصص الأنبياء، ومواقيت الصلاة في مدينتك.">
+  <meta property="og:locale" content="ar_EG">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./crescent-logo.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="./icon-192.png">
+  <title>نور | رفيقك الإيماني</title>
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": "نور",
+      "description": "أذكار مسموعة وأحاديث وقصص الأنبياء ومواقيت الصلاة في مدينتك",
+      "inLanguage": ["ar", "en"]
+    }
+  </script>
+  <style>
+    :root {
+      color-scheme: dark;
+      --ink: #e6eee8;
+      --muted: #a4b4aa;
+      --green: #82c9a1;
+      --green-dark: #091a16;
+      --mint: #16352c;
+      --gold: #e7c77f;
+      --paper: #081512;
+      --white: #12231e;
+      --line: #284138;
+      --shadow: 0 18px 44px rgba(0, 0, 0, .24);
+    }
+
+    :root[data-theme="light"] {
+      color-scheme: light;
+      --ink: #21352a;
+      --muted: #5b6d61;
+      --green: #28774e;
+      --green-dark: #e8f1eb;
+      --mint: #e6f2eb;
+      --gold: #a57524;
+      --paper: #f5f8f6;
+      --white: #fff;
+      --line: #d6e3d9;
+      --shadow: 0 18px 44px rgba(28, 54, 39, .1);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: Tahoma, Arial, sans-serif;
+      line-height: 1.7;
+    }
+    button, a { font: inherit; }
+    button { cursor: pointer; }
+    a { color: inherit; text-decoration: none; }
+    .container { width: min(1120px, calc(100% - 40px)); margin-inline: auto; }
+
+    .topbar {
+      position: sticky;
+      z-index: 5;
+      top: 0;
+      background: rgba(8, 21, 18, .94);
+      border-bottom: 1px solid rgba(40, 65, 56, .8);
+      backdrop-filter: blur(12px);
+    }
+    .nav {
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-size: 1.25rem; font-weight: 800; }
+    .brand-mark {
+      width: 46px;
+      height: 46px;
+      display: grid;
+      place-items: center;
+      flex: 0 0 auto;
+      overflow: hidden;
+      border-radius: 15px;
+      background: #102b23;
+    }
+    .brand-mark img { display: block; width: 100%; height: 100%; }
+    .nav-links { display: flex; align-items: center; gap: 28px; color: #b4c4ba; font-size: .92rem; }
+    .nav-links a:hover { color: var(--green); }
+    .header-controls { display: flex; align-items: center; gap: 8px; }
+    .lang-button {
+      padding: 8px 14px;
+      border: 1px solid #345247;
+      border-radius: 999px;
+      color: #b0dbbf;
+      background: transparent;
+      font-weight: 700;
+    }
+    .settings-button { display: inline-flex; align-items: center; gap: 7px; }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      padding: 76px 0 88px;
+      color: #fff;
+      background:
+        radial-gradient(circle at 12% 18%, rgba(201, 154, 74, .2), transparent 23%),
+        radial-gradient(circle at 91% 88%, rgba(111, 157, 125, .22), transparent 28%),
+        linear-gradient(125deg, #102d27, #1d5948);
+    }
+    .hero::after {
+      content: "☾";
+      position: absolute;
+      inset-inline-end: 8%;
+      top: -72px;
+      color: rgba(255, 255, 255, .055);
+      font-size: 350px;
+      line-height: 1;
+      pointer-events: none;
+    }
+    .hero-content { position: relative; z-index: 1; max-width: 700px; }
+    .hero-layout { position: relative; z-index: 1; display: grid; grid-template-columns: 1.25fr .75fr; align-items: center; gap: 34px; }
+    .hero-layout .hero-content { max-width: 680px; }
+    .hero-art { width: 100%; max-width: 390px; height: auto; justify-self: center; border: 5px solid rgba(255,255,255,.2); border-radius: 22px; object-fit: cover; filter: drop-shadow(0 22px 30px rgba(0, 0, 0, .2)); }
+    .eyebrow { color: #e4c78e; font-size: .9rem; font-weight: 700; letter-spacing: .04em; }
+    .hero h1 { max-width: 650px; margin: 12px 0 14px; font-size: clamp(2.4rem, 5vw, 4.2rem); line-height: 1.22; }
+    .hero p { max-width: 570px; margin: 0; color: #d7e3dc; font-size: 1.06rem; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+    .button {
+      display: inline-flex;
+      min-height: 47px;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 20px;
+      border: 1px solid transparent;
+      border-radius: 12px;
+      font-weight: 700;
+      transition: transform .18s ease, background .18s ease;
+    }
+    .button:hover { transform: translateY(-2px); }
+    .button-gold { color: #17241a; background: var(--gold); }
+    .button-outline { border-color: rgba(255, 255, 255, .34); color: #fff; background: transparent; }
+    .audio-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 17px; }
+    .audio-button {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 43px;
+      padding: 8px 14px;
+      border: 1px solid rgba(255, 255, 255, .3);
+      border-radius: 12px;
+      color: #fff;
+      background: rgba(255, 255, 255, .09);
+      font-weight: 700;
+    }
+    .audio-button:hover { background: rgba(255, 255, 255, .16); }
+    .audio-button:disabled { opacity: .65; cursor: default; }
+    .audio-status { min-height: 1.5em; color: #e4c78e; font-size: .83rem; }
+    .audio-note { margin: 6px 0 0; color: #d7e3dc; font-size: .82rem; }
+
+    .settings-dialog {
+      width: min(520px, calc(100% - 24px));
+      max-height: min(88vh, 760px);
+      padding: 0;
+      overflow: auto;
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      color: var(--ink);
+      background: var(--paper);
+      box-shadow: var(--shadow);
+    }
+    .settings-dialog::backdrop { background: rgba(0, 0, 0, .68); backdrop-filter: blur(4px); }
+    .settings-form { padding: 24px; }
+    .settings-heading { display: flex; align-items: start; justify-content: space-between; gap: 16px; margin-bottom: 20px; }
+    .settings-heading h2 { margin: 3px 0 0; font-size: 1.45rem; }
+    .settings-heading p { margin: 0; color: var(--muted); font-size: .86rem; }
+    .settings-close {
+      width: 38px;
+      height: 38px;
+      flex: 0 0 auto;
+      border: 1px solid var(--line);
+      border-radius: 11px;
+      color: var(--ink);
+      background: var(--white);
+      font-size: 1.35rem;
+    }
+    .settings-group { margin: 0 0 17px; padding: 0 0 17px; border: 0; border-bottom: 1px solid var(--line); }
+    .settings-group legend { margin-bottom: 10px; color: var(--green); font-weight: 800; }
+    .settings-field { display: grid; gap: 5px; margin-top: 11px; color: var(--ink); font-size: .9rem; font-weight: 700; }
+    .settings-field input:not([type="checkbox"]):not([type="range"]), .settings-field select {
+      width: 100%;
+      min-height: 43px;
+      padding: 8px 11px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      color: var(--ink);
+      background: var(--white);
+      font: inherit;
+    }
+    .settings-field input[type="range"] { width: 100%; accent-color: var(--green); }
+    .settings-help { margin: 6px 0 0; color: var(--muted); font-size: .8rem; }
+    .settings-toggle { display: flex; align-items: center; gap: 9px; margin: 10px 0; color: var(--ink); font-weight: 700; }
+    .settings-toggle input { width: 18px; height: 18px; accent-color: var(--green); }
+    .settings-actions { display: flex; flex-wrap: wrap; justify-content: end; gap: 9px; margin-top: 20px; }
+    .settings-save { border: 0; color: #10251b; background: var(--green); }
+    .settings-cancel { border: 1px solid var(--line); color: var(--ink); background: transparent; }
+    .settings-message { min-height: 1.5em; margin: 10px 0 0; color: var(--gold); font-size: .84rem; }
+
+    main { padding: 56px 0 72px; }
+    .section { margin-bottom: 68px; scroll-margin-top: 100px; }
+    .section-heading {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 20px;
+      margin-bottom: 24px;
+    }
+    .section-heading h2 { margin: 0; font-size: clamp(1.6rem, 3vw, 2rem); line-height: 1.3; }
+    .section-heading p { margin: 7px 0 0; color: var(--muted); }
+    .section-kicker { color: var(--green); font-size: .82rem; font-weight: 800; }
+
+    .prayer-panel {
+      display: grid;
+      grid-template-columns: minmax(230px, .75fr) 1.6fr;
+      overflow: hidden;
+      border-radius: 22px;
+      color: #fff;
+      background: var(--green-dark);
+      box-shadow: var(--shadow);
+    }
+    .prayer-intro {
+      padding: 30px;
+      background: linear-gradient(145deg, #1b5948, #143b32);
+    }
+    .prayer-intro .section-kicker { color: #e4c78e; }
+    .prayer-intro h3 { margin: 8px 0; font-size: 1.55rem; }
+    .prayer-date { margin: 0; color: #d6e5dc; font-size: .9rem; }
+    .hijri-date {
+      display: inline-flex;
+      margin: 7px 0 0;
+      color: #f1d99f;
+      font-size: .92rem;
+      font-weight: 800;
+    }
+    .hijri-months {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 7px;
+      margin-top: 14px;
+    }
+    .hijri-month {
+      min-width: 0;
+      padding: 7px 5px;
+      border: 1px solid rgba(255, 255, 255, .14);
+      border-radius: 10px;
+      color: #dce8e1;
+      background: rgba(255, 255, 255, .055);
+      text-align: center;
+      font-size: .78rem;
+      font-weight: 800;
+    }
+    .hijri-month.is-current {
+      border-color: #d7b66f;
+      color: #17241a;
+      background: #e7c77f;
+    }
+    .next-prayer {
+      margin-top: 28px;
+      padding-top: 20px;
+      border-top: 1px solid rgba(255, 255, 255, .17);
+    }
+    .next-prayer-label { color: #c4d6cc; font-size: .86rem; }
+    .next-prayer strong { display: block; margin-top: 5px; font-size: 1.35rem; }
+    .countdown { color: #e4c78e; font-size: .95rem; }
+    .prayer-grid { display: grid; grid-template-columns: repeat(3, 1fr); align-content: center; gap: 12px; padding: 26px; }
+    .prayer-time {
+      min-height: 91px;
+      padding: 15px;
+      border: 1px solid rgba(255, 255, 255, .12);
+      border-radius: 14px;
+      background: rgba(255, 255, 255, .055);
+    }
+    .prayer-time.is-next { border-color: #d7b66f; background: rgba(201, 154, 74, .15); }
+    .prayer-time span { display: block; color: #c4d6cc; font-size: .88rem; }
+    .prayer-time strong { display: block; margin-top: 4px; font-size: 1.2rem; }
+    .prayer-status { grid-column: 1 / -1; margin: 0; color: #d6e5dc; font-size: .85rem; }
+    .text-link { border: 0; padding: 0; color: var(--green); background: transparent; font-weight: 700; }
+
+    .hadith-card {
+      position: relative;
+      overflow: hidden;
+      padding: 34px clamp(22px, 5vw, 54px);
+      border: 1px solid #39483a;
+      border-radius: 22px;
+      background: radial-gradient(circle at 90% 8%, rgba(201, 154, 74, .1), transparent 32%), linear-gradient(130deg, #172820, #102019);
+      box-shadow: var(--shadow);
+    }
+    .hadith-card::before {
+      content: "❝";
+      position: absolute;
+      inset-inline-end: 24px;
+      top: -23px;
+      color: rgba(201, 154, 74, .14);
+      font-family: Georgia, serif;
+      font-size: 130px;
+    }
+    .hadith-label { position: relative; color: #e7c77f; font-size: .86rem; font-weight: 800; }
+    .hadith-text { position: relative; margin: 14px 0; font-size: clamp(1.25rem, 2.7vw, 1.8rem); line-height: 1.9; }
+    .hadith-source { position: relative; color: var(--muted); font-size: .9rem; }
+    .aisha-hadith-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 330px), 1fr)); gap: 15px; }
+    .aisha-hadith-card { padding: 22px; border: 1px solid var(--line); border-radius: 17px; background: var(--white); }
+    .aisha-hadith-card h3 { margin: 0 0 10px; color: var(--green); font-size: 1.05rem; }
+    .aisha-hadith-text { margin: 0; font-size: 1rem; line-height: 2; }
+    .aisha-hadith-source { display: block; margin-top: 12px; color: var(--muted); font-size: .82rem; }
+    .aisha-hadith-source a { color: var(--green); text-decoration: underline; text-underline-offset: 3px; }
+    .aisha-hadith-actions { display: flex; align-items: center; gap: 10px; margin-top: 13px; }
+    .prophet-content-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 330px), 1fr)); gap: 15px; }
+
+    .adhkar-toolbar { display: flex; gap: 8px; padding: 5px; border-radius: 13px; background: #13251f; }
+    .tab-button { padding: 9px 16px; border: 0; border-radius: 9px; color: #afbeb4; background: transparent; font-weight: 700; }
+    .tab-button[aria-selected="true"] { color: #0e221a; background: var(--green); }
+    .adhkar-list { display: grid; gap: 13px; }
+    .dhikr-card {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: center;
+      gap: 18px;
+      padding: 21px 24px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: var(--white);
+      box-shadow: 0 8px 24px rgba(22, 52, 43, .035);
+    }
+    .dhikr-title { margin: 0 0 7px; color: var(--green); font-size: .87rem; font-weight: 800; }
+    .dhikr-text { margin: 0; font-size: 1.08rem; line-height: 1.9; }
+    .dhikr-translation { margin: 7px 0 0; color: var(--muted); font-size: .88rem; }
+    .dhikr-source { display: block; margin-top: 8px; color: var(--muted); font-size: .76rem; }
+    .count-button {
+      width: 58px;
+      height: 58px;
+      border: 1px solid #365246;
+      border-radius: 50%;
+      color: #a7dbbb;
+      background: #193128;
+      font-size: 1.2rem;
+      font-weight: 800;
+      transition: .18s ease;
+    }
+    .count-button:hover { border-color: var(--green); transform: scale(1.04); }
+    .count-button:disabled { color: #fff; background: var(--green); }
+    .adhkar-note { margin: 13px 0 0; color: var(--muted); font-size: .85rem; }
+    .dhikr-actions { display: flex; align-items: center; gap: 9px; }
+    .speak-card-button {
+      min-height: 42px;
+      padding: 8px 12px;
+      border: 1px solid #365246;
+      border-radius: 11px;
+      color: #a7dbbb;
+      background: #193128;
+      font-size: .86rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .speak-card-button:hover { border-color: var(--green); }
+
+    .image-gallery { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+    .image-card { overflow: hidden; border: 1px solid #2a473b; border-radius: 22px; background: linear-gradient(145deg, #142720, #0e1e19); box-shadow: var(--shadow); transition: transform .24s ease, border-color .24s ease; }
+    .image-card:hover { transform: translateY(-5px); border-color: #54745f; }
+    .image-frame { position: relative; overflow: hidden; background: #0b1713; }
+    .image-frame::after { position: absolute; inset: 45% 0 0; background: linear-gradient(transparent, rgba(5, 15, 11, .7)); content: ""; pointer-events: none; }
+    .image-card img { display: block; width: 100%; height: clamp(270px, 34vw, 370px); object-fit: cover; transition: transform .55s ease; }
+    .image-card:hover img { transform: scale(1.035); }
+    .image-badge { position: absolute; z-index: 1; inset-block-start: 16px; inset-inline-start: 16px; padding: 6px 12px; border: 1px solid rgba(255,255,255,.28); border-radius: 999px; color: #fff1c8; background: rgba(8,21,18,.72); font-size: .8rem; font-weight: 700; backdrop-filter: blur(8px); }
+    .image-card h3 { margin: 0; padding: 17px 19px 8px; color: #f0dfb9; font-size: 1.05rem; }
+    .photo-credit { margin: 0; padding: 0 19px 18px; color: var(--muted); font-size: .78rem; }
+    .photo-credit a { color: var(--green); text-decoration: underline; text-underline-offset: 3px; }
+
+    .stories-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .story-card {
+      padding: 23px;
+      border: 1px solid var(--line);
+      border-radius: 17px;
+      background: var(--white);
+      transition: transform .18s ease, box-shadow .18s ease;
+    }
+    .story-card:hover { transform: translateY(-3px); box-shadow: var(--shadow); }
+    .story-icon { width: 44px; height: 44px; display: grid; place-items: center; border-radius: 14px; color: #e7c77f; background: #302b1e; font-size: 1.3rem; }
+    .story-card h3 { margin: 14px 0 7px; font-size: 1.15rem; }
+    .story-card p { margin: 0; color: var(--muted); font-size: .92rem; }
+    .story-source { display: block; margin-top: 12px; color: var(--muted); font-size: .77rem; }
+
+    footer { padding: 25px 0; border-top: 1px solid var(--line); color: var(--muted); text-align: center; font-size: .87rem; }
+    .install-panel { display: flex; align-items: center; justify-content: space-between; gap: 18px; margin: 0 0 35px; padding: 19px 22px; border: 1px solid #2d493c; border-radius: 16px; background: linear-gradient(110deg, #122820, #10231d); }
+    .install-panel p { margin: 3px 0 0; color: var(--muted); font-size: .88rem; }
+    .install-button { flex: 0 0 auto; border: 0; color: #0e221a; background: var(--green); }
+    .install-status { color: #a7dbbb; font-size: .82rem; }
+    :focus-visible { outline: 3px solid #c99a4a; outline-offset: 3px; }
+
+    :root[data-theme="light"] .topbar { background: rgba(245, 248, 246, .95); border-color: var(--line); }
+    :root[data-theme="light"] .nav-links { color: #46594d; }
+    :root[data-theme="light"] .lang-button { color: #246544; }
+    :root[data-theme="light"] .hadith-card { color: #e6eee8; }
+    :root[data-theme="light"] .install-panel { color: #e6eee8; }
+
+    html[dir="ltr"] .hero-content { margin-inline-start: 0; }
+    html[dir="ltr"] .count-button { font-family: Arial, sans-serif; }
+    @media (max-width: 760px) {
+      .nav { min-height: 68px; }
+      .nav-links { display: none; }
+      .hero { padding: 62px 0 70px; }
+      .hero-layout { grid-template-columns: 1fr; gap: 20px; }
+      .hero-art { width: min(58vw, 260px); grid-row: 1; }
+      .hero::after { inset-inline-end: -50px; font-size: 270px; }
+      .section { margin-bottom: 52px; }
+      .prayer-panel { grid-template-columns: 1fr; }
+      .prayer-intro { padding: 24px; }
+      .next-prayer { margin-top: 18px; padding-top: 14px; }
+      .prayer-grid { padding: 18px; }
+      .stories-grid { grid-template-columns: 1fr; }
+      .image-gallery { grid-template-columns: 1fr; }
+      .image-card img { height: clamp(260px, 70vw, 380px); }
+      .section-heading { align-items: start; flex-direction: column; }
+    }
+    @media (max-width: 460px) {
+      .container { width: min(100% - 28px, 1120px); }
+      .settings-button span[data-i18n] { display: none; }
+      .settings-form { padding: 19px; }
+      .hero h1 { font-size: 2.35rem; }
+      .prayer-grid { grid-template-columns: repeat(2, 1fr); gap: 9px; padding: 14px; }
+      .prayer-time { min-height: 80px; padding: 12px; }
+      .dhikr-card { padding: 17px 15px; gap: 12px; }
+      .count-button { width: 50px; height: 50px; }
+      .dhikr-actions { flex-direction: column; }
+      .adhkar-toolbar { width: 100%; }
+      .tab-button { flex: 1; }
+      .install-panel { align-items: flex-start; flex-direction: column; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container nav">
+      <a class="brand" href="#home" aria-label="نور">
+        <span class="brand-mark" aria-hidden="true"><img src="./crescent-logo.svg" width="46" height="46" alt=""></span>
+        <span data-i18n="brand">نور</span>
+      </a>
+      <nav class="nav-links" aria-label="التنقل الرئيسي">
+        <a href="#prayer" data-i18n="navPrayer">مواقيت الصلاة</a>
+        <a href="#hadith" data-i18n="navHadith">حديث اليوم</a>
+        <a href="#aishaHadith" data-i18n="navAishaHadith">أحاديث عن عائشة</a>
+        <a href="#propheticHadiths" data-i18n="navPropheticHadiths">أحاديث نبوية</a>
+        <a href="#prophetDuas" data-i18n="navProphetDuas">أدعية الأنبياء</a>
+        <a href="#adhkar" data-i18n="navAdhkar">الأذكار</a>
+        <a href="#gallery" data-i18n="navGallery">صور إسلامية</a>
+        <a href="#stories" data-i18n="navStories">قصص الأنبياء</a>
+      </nav>
+      <div class="header-controls">
+        <button class="lang-button settings-button" id="settingsButton" type="button" data-i18n-aria="settingsButtonLabel" aria-label="الإعدادات">
+          <span aria-hidden="true">⚙</span><span data-i18n="settingsButton">الإعدادات</span>
+        </button>
+        <button class="lang-button" id="languageToggle" type="button" aria-label="Switch to English">English</button>
+      </div>
+    </div>
+  </header>
+
+  <dialog class="settings-dialog" id="settingsDialog" aria-labelledby="settingsHeading">
+    <form class="settings-form" id="settingsForm">
+      <div class="settings-heading">
+        <div>
+          <p data-i18n="settingsKicker">تخصيص تجربتك</p>
+          <h2 id="settingsHeading" data-i18n="settingsHeading">إعدادات نور</h2>
+        </div>
+        <button class="settings-close" id="settingsClose" type="button" data-i18n-aria="closeSettings" aria-label="إغلاق">×</button>
+      </div>
+      <fieldset class="settings-group">
+        <legend data-i18n="locationSettings">البلد والمدينة</legend>
+        <label class="settings-field" for="settingsCountry">
+          <span data-i18n="countryLabel">البلد</span>
+          <input id="settingsCountry" name="country" type="text" maxlength="80" autocomplete="country-name" required>
+        </label>
+        <label class="settings-field" for="settingsCity">
+          <span data-i18n="cityLabel">المدينة</span>
+          <input id="settingsCity" name="city" type="text" maxlength="80" autocomplete="address-level2" required>
+        </label>
+        <p class="settings-help" data-i18n="locationSettingsHelp">تُستخدم المدينة والبلد لحساب مواقيت الصلاة. طريقة الحساب تُختار تلقائيًا حسب البلد.</p>
+      </fieldset>
+      <fieldset class="settings-group">
+        <legend data-i18n="appearanceSettings">المظهر</legend>
+        <label class="settings-field" for="themeSelect">
+          <span data-i18n="themeLabel">نمط الألوان</span>
+          <select id="themeSelect" name="theme">
+            <option value="dark" data-i18n="themeDark">داكن</option>
+            <option value="light" data-i18n="themeLight">فاتح</option>
+          </select>
+        </label>
+      </fieldset>
+      <fieldset class="settings-group">
+        <legend data-i18n="soundSettings">الصوت</legend>
+        <label class="settings-toggle" for="soundEnabled">
+          <input id="soundEnabled" name="soundEnabled" type="checkbox">
+          <span data-i18n="soundEnabledLabel">تفعيل التذكير الصوتي</span>
+        </label>
+        <label class="settings-field" for="voiceGender">
+          <span data-i18n="voiceGenderLabel">نوع الصوت</span>
+          <select id="voiceGender" name="voiceGender">
+            <option value="auto" data-i18n="voiceGenderAuto">تلقائي</option>
+            <option value="male" data-i18n="voiceGenderMale">رجل</option>
+            <option value="female" data-i18n="voiceGenderFemale">امرأة</option>
+          </select>
+        </label>
+        <p class="settings-help" id="voiceAvailability" role="status"></p>
+        <label class="settings-field" for="voiceSelect">
+          <span data-i18n="voiceLabel">الصوت المتاح على جهازك</span>
+          <select id="voiceSelect" name="voiceURI"></select>
+        </label>
+        <label class="settings-field" for="speechRate">
+          <span><span data-i18n="speechRateLabel">سرعة الصوت</span> · <output id="speechRateValue">0.84</output></span>
+          <input id="speechRate" name="speechRate" type="range" min="0.65" max="1.2" step="0.05">
+        </label>
+        <label class="settings-field" for="speechVolume">
+          <span><span data-i18n="speechVolumeLabel">مستوى الصوت</span> · <output id="speechVolumeValue">100%</output></span>
+          <input id="speechVolume" name="speechVolume" type="range" min="0" max="1" step="0.1">
+        </label>
+        <p class="settings-help" data-i18n="voiceSettingsHelp">الأصوات تختلف حسب الجهاز والمتصفح، وقد يمنع المتصفح التشغيل التلقائي.</p>
+      </fieldset>
+      <p class="settings-message" id="settingsMessage" role="status" aria-live="polite"></p>
+      <div class="settings-actions">
+        <button class="button settings-save" type="submit" data-i18n="saveSettings">حفظ الإعدادات</button>
+        <button class="button settings-cancel" id="settingsCancel" type="button" data-i18n="cancelSettings">إلغاء</button>
+      </div>
+    </form>
+  </dialog>
+
+  <section class="hero" id="home">
+    <div class="container hero-layout">
+      <div class="hero-content">
+        <span class="eyebrow" data-i18n="heroEyebrow">لحظات من السكينة في يومك</span>
+        <h1 data-i18n="heroTitle">اجعل لقلبك نصيبًا من النور كل يوم</h1>
+        <p data-i18n="heroText">تذكّر أذكارك، تعرّف إلى هدي النبي ﷺ، وتابع مواقيت الصلاة في مدينتك في مكان واحد.</p>
+        <div class="hero-actions">
+          <a class="button button-gold" href="#adhkar" data-i18n="heroPrimary">ابدأ أذكارك</a>
+          <a class="button button-outline" href="#prayer" data-i18n="heroSecondary">اعرف مواقيت الصلاة</a>
+        </div>
+        <div class="audio-actions">
+          <button class="audio-button" id="salawatButton" type="button"><span aria-hidden="true">🔊</span><span data-i18n="salawatButton">اسمع الصلاة على النبي ﷺ</span></button>
+          <button class="audio-button" id="stopAudioButton" type="button" disabled><span aria-hidden="true">■</span><span data-i18n="stopAudio">إيقاف الصوت</span></button>
+          <span class="audio-status" id="audioStatus" role="status" aria-live="polite"></span>
+        </div>
+        <p class="audio-note" data-i18n="audioVoiceNote">يُفضّل صوتًا عربيًا رجاليًا إذا كان مثبتًا على جهازك، وإلا يستخدم الصوت العربي المتاح.</p>
+      </div>
+      <img class="hero-art" src="./azhar-mosque.jpg" width="1280" height="1290" alt="مسجد الأزهر في القاهرة" data-i18n-alt="azharAlt">
+    </div>
+  </section>
+
+  <main class="container">
+    <aside class="install-panel">
+      <div>
+        <strong data-i18n="installHeading">ثبّت نور على جهازك</strong>
+        <p data-i18n="installDescription">افتح الموقع بسرعة من الشاشة الرئيسية، ويمكن استخدامه دون اتصال بعد زيارته.</p>
+        <span class="install-status" id="installStatus" role="status" aria-live="polite"></span>
+      </div>
+      <button class="button install-button" id="installButton" type="button" data-i18n="installButton">تثبيت الموقع</button>
+    </aside>
+
+    <section class="section" id="prayer">
+      <div class="section-heading">
+        <div>
+          <span class="section-kicker" data-i18n="prayerKicker">على توقيت مدينتك</span>
+          <h2 data-i18n="prayerHeading">مواقيت الصلاة</h2>
+          <p data-i18n="prayerDescription">مواقيت الصلاة للمدينة المختارة، مع اختيار طريقة الحساب تلقائيًا حسب البلد.</p>
+        </div>
+        <button class="text-link" id="refreshPrayer" type="button" data-i18n="refresh">تحديث المواقيت ↻</button>
+      </div>
+      <div class="prayer-panel">
+        <div class="prayer-intro">
+          <span class="section-kicker" data-i18n="locationLabel">موقعك المختار</span>
+          <h3 id="locationName">القاهرة، مصر</h3>
+          <p class="prayer-date" id="prayerDate" aria-live="polite"></p>
+          <span class="hijri-date" id="hijriDate" aria-live="polite"></span>
+          <div class="hijri-months" aria-label="أشهر هجرية">
+            <span class="hijri-month" data-hijri-month="7" data-i18n="monthRajab">رجب</span>
+            <span class="hijri-month" data-hijri-month="8" data-i18n="monthShaaban">شعبان</span>
+            <span class="hijri-month" data-hijri-month="9" data-i18n="monthRamadan">رمضان</span>
+          </div>
+          <div class="next-prayer">
+            <span class="next-prayer-label" data-i18n="nextPrayerLabel">الصلاة القادمة</span>
+            <strong id="nextPrayerName" data-i18n="loading">جارٍ تحميل المواقيت...</strong>
+            <span class="countdown" id="countdown" aria-live="polite"></span>
+          </div>
+        </div>
+        <div class="prayer-grid" id="prayerGrid" aria-live="polite">
+          <p class="prayer-status" id="prayerStatus" data-i18n="loading">جارٍ تحميل المواقيت...</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="hadith">
+      <div class="section-heading">
+        <div>
+          <span class="section-kicker" data-i18n="dailyInspiration">إلهام يومي</span>
+          <h2 data-i18n="hadithHeading">حديث اليوم</h2>
+        </div>
+      </div>
+      <article class="hadith-card">
+        <span class="hadith-label" data-i18n="hadithLabel">من جوامع الكلم</span>
+        <p class="hadith-text" data-i18n="hadithText">«إِنَّمَا الأَعْمَالُ بِالنِّيَّاتِ، وَإِنَّمَا لِكُلِّ امْرِئٍ مَا نَوَى»</p>
+        <span class="hadith-source" data-i18n="hadithSource">صحيح البخاري، حديث 1 — وصحيح مسلم، حديث 1907</span>
+        <div><button class="speak-card-button" id="speakHadith" type="button" data-i18n="listen">استمع</button></div>
+      </article>
+    </section>
+
+    <section class="section" id="aishaHadith">
+      <div class="section-heading">
+        <div>
+          <span class="section-kicker" data-i18n="aishaHadithKicker">مودة ورحمة</span>
+          <h2 data-i18n="aishaHadithHeading">أحاديث عن النبي ﷺ وعائشة رضي الله عنها</h2>
+          <p data-i18n="aishaHadithDescription">مختارات موثقة عن المحبة والملاطفة والقرب، وليست حصرًا لكل الروايات.</p>
+        </div>
+      </div>
+      <div class="aisha-hadith-list" id="aishaHadithList" aria-live="polite"></div>
+    </section>
+
+    <section class="section" id="propheticHadiths">
+      <div class="section-heading">
+        <div>
+          <span class="section-kicker" data-i18n="propheticHadithsKicker">من هدي النبي ﷺ</span>
+          <h2 data-i18n="propheticHadithsHeading">أحاديث نبوية مختارة</h2>
+          <p data-i18n="propheticHadithsDescription">مختارات من أحاديث صحيحة وحسنة مع إحالات إلى مصادرها؛ وليست حصرًا لجميع روايات السنة.</p>
+        </div>
+      </div>
+      <div class="prophet-content-list" id="propheticHadithList" aria-live="polite"></div>
+    </section>
+
+    <section class="section" id="prophetDuas">
+      <div class="section-heading">
+        <div>
+          <span class="section-kicker" data-i18n="prophetDuasKicker">دعاء وتضرّع</span>
+          <h2 data-i18n="prophetDuasHeading">أدعية الأنبياء من القرآن</h2>
+          <p data-i18n="prophetDuasDescription">أدعية قرآنية منسوبة إلى أنبياء الله، مع مواضعها في القرآن الكريم.</p>
+        </div>
+      </div>
+      <div class="prophet-content-list" id="prophetDuasList" aria-live="polite"></div>
+    </section>
+
+    <section class="section" id="gallery">
+      <div class="section-heading">
+        <div>
+          <span class="section-kicker" data-i18n="galleryKicker">جمال يبعث على السكينة</span>
+          <h2 data-i18n="galleryHeading">صور حقيقية من معالم إسلامية</h2>
+        </div>
+      </div>
+      <div class="image-gallery">
+        <article class="image-card">
+          <div class="image-frame">
+            <img src="./azhar-mosque.jpg" width="1280" height="1290" loading="lazy" alt="صورة فوتوغرافية لجامع الأزهر وجامعته في القاهرة" data-i18n-alt="azharPhotoAlt">
+            <span class="image-badge" data-i18n="azharLocation">القاهرة، مصر</span>
+          </div>
+          <h3 data-i18n="azharPhotoTitle">جامع الأزهر، القاهرة</h3>
+          <p class="photo-credit"><span data-i18n="azharCredit">تصوير Daniel Mayer — Wikimedia Commons</span> · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a> · <a href="https://commons.wikimedia.org/wiki/File:Cairo_-_Islamic_district_-_Al_Azhar_Mosque_and_University.JPG" target="_blank" rel="noopener noreferrer" data-i18n="photoSource">المصدر</a></p>
+        </article>
+        <article class="image-card">
+          <div class="image-frame">
+            <img src="./kaaba.jpg" width="1280" height="853" loading="lazy" alt="صورة فوتوغرافية للكعبة المشرفة في مكة" data-i18n-alt="kaabaPhotoAlt">
+            <span class="image-badge" data-i18n="kaabaLocation">مكة المكرمة</span>
+          </div>
+          <h3 data-i18n="kaabaPhotoTitle">الكعبة المشرفة، مكة المكرمة</h3>
+          <p class="photo-credit"><span data-i18n="kaabaCredit">تصوير Moataz Egbaria — Wikimedia Commons</span> · <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 3.0</a> · <a href="https://commons.wikimedia.org/wiki/File:Kaaba,_Makkah3.jpg" target="_blank" rel="noopener noreferrer" data-i18n="photoSource">المصدر</a></p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="adhkar">
+      <div class="section-heading">
+        <div>
+          <span class="section-kicker" data-i18n="dailyPractice">وردك اليومي</span>
+          <h2 data-i18n="adhkarHeading">أذكار الصباح والمساء</h2>
+          <p data-i18n="adhkarDescription">اقرأ الذكر واضغط على العدّاد لمتابعة ما أنجزته.</p>
+        </div>
+        <div class="adhkar-toolbar" role="tablist" aria-label="اختيار وقت الأذكار">
+          <button class="tab-button" id="morningTab" type="button" role="tab" aria-selected="true" data-period="morning" data-i18n="morning">أذكار الصباح</button>
+          <button class="tab-button" id="eveningTab" type="button" role="tab" aria-selected="false" data-period="evening" data-i18n="evening">أذكار المساء</button>
+        </div>
+      </div>
+      <div class="adhkar-list" id="adhkarList"></div>
+      <p class="adhkar-note" data-i18n="adhkarNote">العدّاد للتذكير فقط، ويُعاد ضبطه عند تحديث الصفحة.</p>
+    </section>
+
+    <section class="section" id="stories">
+      <div class="section-heading">
+        <div>
+          <span class="section-kicker" data-i18n="storiesKicker">عِبر وهداية</span>
+          <h2 data-i18n="storiesHeading">من قصص الأنبياء</h2>
+          <p data-i18n="storiesDescription">محطات قصيرة للتأمل في الصبر والتوكل والرحمة.</p>
+        </div>
+      </div>
+      <div class="stories-grid" id="storiesGrid"></div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container"><span data-i18n="footerText">اللهم اجعل هذا العمل نافعًا، وتقبّل منا ومنكم.</span></div>
+  </footer>
+
+  <script>
+    const translations = {
+      ar: {
+        brand: "نور", navPrayer: "مواقيت الصلاة", navHadith: "حديث اليوم", navAishaHadith: "أحاديث عن عائشة", navPropheticHadiths: "أحاديث نبوية", navProphetDuas: "أدعية الأنبياء", navAdhkar: "الأذكار", navGallery: "صور إسلامية", navStories: "قصص الأنبياء",
+        heroEyebrow: "لحظات من السكينة في يومك", heroTitle: "اجعل لقلبك نصيبًا من النور كل يوم",
+        heroText: "تذكّر أذكارك، تعرّف إلى هدي النبي ﷺ، وتابع مواقيت الصلاة في مدينتك في مكان واحد.",
+        heroPrimary: "ابدأ أذكارك", heroSecondary: "اعرف مواقيت الصلاة",
+        salawatButton: "اسمع الصلاة على النبي ﷺ", stopAudio: "إيقاف الصوت",
+        settingsButton: "الإعدادات", settingsButtonLabel: "فتح الإعدادات", settingsKicker: "تخصيص تجربتك",
+        settingsHeading: "إعدادات نور", closeSettings: "إغلاق الإعدادات",
+        locationSettings: "البلد والمدينة", countryLabel: "البلد", cityLabel: "المدينة",
+        locationSettingsHelp: "تُستخدم المدينة والبلد لحساب مواقيت الصلاة. طريقة الحساب تُختار تلقائيًا حسب البلد.",
+        appearanceSettings: "المظهر", themeLabel: "نمط الألوان", themeDark: "داكن", themeLight: "فاتح",
+        soundSettings: "الصوت", soundEnabledLabel: "تفعيل التذكير الصوتي", voiceLabel: "الصوت المتاح على جهازك",
+        voiceGenderLabel: "نوع الصوت", voiceGenderAuto: "تلقائي (يفضّل الرجل إن توفر)", voiceGenderMale: "رجل",
+        voiceGenderFemale: "امرأة", voiceGenderUnavailable: "لا يوجد صوت بهذا النوع مثبت على جهازك.",
+        voiceAuto: "تلقائي (يفضّل الصوت العربي الرجالي إن توفر)", speechRateLabel: "سرعة الصوت",
+        speechVolumeLabel: "مستوى الصوت", voiceSettingsHelp: "الأصوات تختلف حسب الجهاز والمتصفح، وقد يمنع المتصفح التشغيل التلقائي.",
+        saveSettings: "حفظ الإعدادات", cancelSettings: "إلغاء", settingsSaved: "تم حفظ الإعدادات.",
+        settingsSaveError: "تعذّر حفظ الإعدادات على هذا الجهاز.", locationRequired: "أدخل اسم البلد والمدينة.",
+        audioDisabled: "الصوت متوقف من الإعدادات.",
+        audioUnsupported: "ميزة الصوت غير متاحة في هذا المتصفح.", audioError: "تعذّر تشغيل الصوت. جرّب مرة أخرى.",
+        audioTapToStart: "إذا لم تسمع الصوت، اضغط زر «اسمع الصلاة على النبي ﷺ».",
+        audioSpeaking: "يُشغّل الصوت الآن...", audioStopped: "تم إيقاف الصوت.",
+        audioVoiceNote: "يُفضّل صوتًا عربيًا رجاليًا إذا كان مثبتًا على جهازك، وإلا يستخدم الصوت العربي المتاح.",
+        audioVoiceNoteMale: "سيستخدم الموقع صوتًا عربيًا رجاليًا إذا كان مثبتًا على جهازك.",
+        audioVoiceNoteFemale: "سيستخدم الموقع صوتًا عربيًا نسائيًا إذا كان مثبتًا على جهازك.",
+        audioVoiceNoteUnavailable: "لا يوجد صوت عربي بهذا النوع مثبت على جهازك.",
+        listen: "استمع للذكر", installHeading: "ثبّت نور على جهازك",
+        listenHadith: "استمع للحديث",
+        installDescription: "افتح الموقع من الشاشة الرئيسية واستخدم محتواه دون اتصال بعد زيارته؛ مواقيت الصلاة تحتاج إلى الإنترنت.",
+        installButton: "تثبيت الموقع", installInstructions: "من قائمة المتصفح اختر «إضافة إلى الشاشة الرئيسية» أو «تثبيت التطبيق».",
+        installUnavailable: "لتثبيت الموقع يلزم فتحه عبر HTTPS بعد رفعه على استضافة.",
+        galleryKicker: "معالم إسلامية حقيقية", galleryHeading: "صور فوتوغرافية",
+        azharAlt: "صورة فوتوغرافية لمسجد الأزهر في القاهرة", azharPhotoAlt: "جامع الأزهر وجامعته في القاهرة",
+        azharPhotoTitle: "جامع الأزهر، القاهرة", azharLocation: "القاهرة، مصر", azharCredit: "تصوير Daniel Mayer — Wikimedia Commons",
+        kaabaPhotoAlt: "الكعبة المشرفة في مكة المكرمة", kaabaPhotoTitle: "الكعبة المشرفة، مكة المكرمة",
+        kaabaLocation: "مكة المكرمة",
+        kaabaCredit: "تصوير Moataz Egbaria — Wikimedia Commons", photoSource: "صفحة الصورة",
+        prayerKicker: "على توقيت مدينتك", prayerHeading: "مواقيت الصلاة",
+        prayerDescription: "مواقيت الصلاة للمدينة المختارة، مع اختيار طريقة الحساب تلقائيًا حسب البلد.", refresh: "تحديث المواقيت ↻",
+        locationLabel: "موقعك المختار", locationName: "القاهرة، مصر", nextPrayerLabel: "الصلاة القادمة",
+        monthRajab: "رجب", monthShaaban: "شعبان", monthRamadan: "رمضان",
+        loading: "جارٍ تحميل المواقيت...", dailyInspiration: "إلهام يومي", hadithHeading: "حديث اليوم",
+        hadithLabel: "من جوامع الكلم", hadithText: "«إِنَّمَا الأَعْمَالُ بِالنِّيَّاتِ، وَإِنَّمَا لِكُلِّ امْرِئٍ مَا نَوَى»",
+        hadithSource: "صحيح البخاري، حديث 1 — وصحيح مسلم، حديث 1907",
+        aishaHadithKicker: "مودة ورحمة", aishaHadithHeading: "أحاديث عن النبي ﷺ وعائشة رضي الله عنها",
+        aishaHadithDescription: "مختارات موثقة عن المحبة والملاطفة والقرب، وليست حصرًا لكل الروايات.",
+        propheticHadithsKicker: "من هدي النبي ﷺ", propheticHadithsHeading: "أحاديث نبوية مختارة",
+        propheticHadithsDescription: "مختارات من أحاديث صحيحة وحسنة مع إحالات إلى مصادرها؛ وليست حصرًا لجميع روايات السنة.",
+        prophetDuasKicker: "دعاء وتضرّع", prophetDuasHeading: "أدعية الأنبياء من القرآن",
+        prophetDuasDescription: "أدعية قرآنية منسوبة إلى أنبياء الله، مع مواضعها في القرآن الكريم.",
+        dailyPractice: "وردك اليومي", adhkarHeading: "أذكار الصباح والمساء",
+        adhkarDescription: "اقرأ الذكر واضغط على العدّاد لمتابعة ما أنجزته.",
+        morning: "أذكار الصباح", evening: "أذكار المساء",
+        adhkarNote: "العدّاد للتذكير فقط، ويُعاد ضبطه عند تحديث الصفحة.",
+        storiesKicker: "عِبر وهداية", storiesHeading: "من قصص الأنبياء",
+        storiesDescription: "محطات قصيرة للتأمل في الصبر والتوكل والرحمة.",
+        footerText: "اللهم اجعل هذا العمل نافعًا، وتقبّل منا ومنكم.",
+        prayerNames: { Fajr: "الفجر", Dhuhr: "الظهر", Asr: "العصر", Maghrib: "المغرب", Isha: "العشاء" },
+        nextIn: "متبقي", hours: "ساعة", minutes: "دقيقة", tomorrow: "غدًا", noCountdown: "تابع الصلاة القادمة في موعدها",
+        prayerError: "تعذّر تحميل المواقيت. تحقق من اتصال الإنترنت ثم أعد المحاولة.",
+        retry: "إعادة المحاولة", dhikrCount: "اضغط للعدّ", dhikrDone: "اكتمل",
+        sourceQuran255: "سورة البقرة، الآية 255", sourceRepeat: "يُقال ثلاث مرات — من أذكار الصباح والمساء",
+        sourceAbuDawud: "سنن أبي داود، حديث 5078 — وحسّنه الألباني",
+        storySource: "القرآن الكريم", storyAdamTitle: "آدم عليه السلام",
+        storyAdam: "تعلّم قصة آدم عليه السلام التوبة والرجوع إلى الله، وأن باب رحمته مفتوح لمن أقبل عليه.",
+        storyNuhTitle: "نوح عليه السلام",
+        storyNuh: "دعا قومه بصبر طويل، فكانت قصته مثالًا للثبات على الحق والتوكل على الله.",
+        storyIbrahimTitle: "إبراهيم عليه السلام",
+        storyIbrahim: "تُظهر قصته صدق التوحيد والشجاعة في الدعوة، والثقة بالله في أشد المواقف.",
+        storyYusufTitle: "يوسف عليه السلام",
+        storyYusuf: "قصة تذكّرنا بالصبر والعفة والعفو، وبأن تدبير الله يحمل الخير ولو خفيت حكمته.",
+        direction: "rtl", languageButton: "English", languageLabel: "Switch to English"
+      },
+      en: {
+        brand: "Noor", navPrayer: "Prayer times", navHadith: "Hadith of the day", navAishaHadith: "Hadiths about Aisha", navPropheticHadiths: "Prophetic hadiths", navProphetDuas: "Prophets' supplications", navAdhkar: "Remembrance", navGallery: "Islamic images", navStories: "Prophets' stories",
+        heroEyebrow: "A moment of peace in your day", heroTitle: "Bring a little light to your heart, every day",
+        heroText: "Keep up with daily remembrance, discover the Prophet's teachings, and check your city's prayer times in one place.",
+        heroPrimary: "Begin remembrance", heroSecondary: "View prayer times",
+        salawatButton: "Listen to blessings upon the Prophet ﷺ", stopAudio: "Stop audio",
+        settingsButton: "Settings", settingsButtonLabel: "Open settings", settingsKicker: "Personalize your experience",
+        settingsHeading: "Noor settings", closeSettings: "Close settings",
+        locationSettings: "Country and city", countryLabel: "Country", cityLabel: "City",
+        locationSettingsHelp: "Your city and country are used for prayer times. The calculation method is selected automatically by country.",
+        appearanceSettings: "Appearance", themeLabel: "Color theme", themeDark: "Dark", themeLight: "Light",
+        soundSettings: "Sound", soundEnabledLabel: "Enable spoken reminders", voiceLabel: "Voice available on your device",
+        voiceGenderLabel: "Voice type", voiceGenderAuto: "Automatic (prefers male if available)", voiceGenderMale: "Male",
+        voiceGenderFemale: "Female", voiceGenderUnavailable: "No installed voice of this type is available on your device.",
+        voiceAuto: "Automatic (prefers an Arabic male voice if available)", speechRateLabel: "Speech speed",
+        speechVolumeLabel: "Volume", voiceSettingsHelp: "Available voices vary by device and browser; autoplay may be blocked.",
+        saveSettings: "Save settings", cancelSettings: "Cancel", settingsSaved: "Settings saved.",
+        settingsSaveError: "Settings could not be saved on this device.", locationRequired: "Enter a country and city.",
+        audioDisabled: "Audio is disabled in settings.",
+        audioUnsupported: "Audio playback is not available in this browser.", audioError: "Audio could not be played. Please try again.",
+        audioTapToStart: "If you hear no audio, press “Listen to blessings upon the Prophet ﷺ”.",
+        audioSpeaking: "Audio is playing...", audioStopped: "Audio stopped.",
+        audioVoiceNote: "Prefers an installed Arabic male voice; otherwise it uses the available Arabic voice.",
+        audioVoiceNoteMale: "The site will use an installed Arabic male voice.",
+        audioVoiceNoteFemale: "The site will use an installed Arabic female voice.",
+        audioVoiceNoteUnavailable: "No Arabic voice of this type is installed on your device.",
+        listen: "Listen", installHeading: "Install Noor on your device",
+        listenHadith: "Listen to hadith",
+        installDescription: "Open the site from your home screen and use its content offline after your first visit; prayer times need internet.",
+        installButton: "Install website", installInstructions: "Choose “Add to Home Screen” or “Install app” from your browser menu.",
+        installUnavailable: "Installation requires the website to be hosted over HTTPS.",
+        galleryKicker: "Real Islamic landmarks", galleryHeading: "Photographs",
+        azharAlt: "Photograph of Al-Azhar Mosque in Cairo", azharPhotoAlt: "Al-Azhar Mosque and University in Cairo",
+        azharPhotoTitle: "Al-Azhar Mosque, Cairo", azharLocation: "Cairo, Egypt", azharCredit: "Photo by Daniel Mayer — Wikimedia Commons",
+        kaabaPhotoAlt: "The Kaaba in Makkah", kaabaPhotoTitle: "The Kaaba, Makkah",
+        kaabaLocation: "Makkah",
+        kaabaCredit: "Photo by Moataz Egbaria — Wikimedia Commons", photoSource: "Image source",
+        prayerKicker: "Your selected location", prayerHeading: "Prayer times",
+        prayerDescription: "Prayer times for your selected city, with the calculation method chosen automatically by country.", refresh: "Refresh times ↻",
+        locationLabel: "Selected location", locationName: "Cairo, Egypt", nextPrayerLabel: "Next prayer",
+        monthRajab: "Rajab", monthShaaban: "Shaaban", monthRamadan: "Ramadan",
+        loading: "Loading prayer times...", dailyInspiration: "Daily inspiration", hadithHeading: "Hadith of the day",
+        hadithLabel: "A concise saying of the Prophet ﷺ",
+        hadithText: "“Actions are judged by intentions, and every person will have what they intended.”",
+        hadithSource: "Sahih al-Bukhari, 1 — Sahih Muslim, 1907",
+        aishaHadithKicker: "Affection and mercy", aishaHadithHeading: "Hadiths about the Prophet ﷺ and Aisha (may Allah be pleased with her)",
+        aishaHadithDescription: "A sourced selection on affection, gentleness, and closeness—not an exhaustive collection of every narration.",
+        propheticHadithsKicker: "The Prophet’s guidance ﷺ", propheticHadithsHeading: "Selected Prophetic Hadiths",
+        propheticHadithsDescription: "A sourced selection of authentic and fair (hasan) hadiths—not an exhaustive collection of the Sunnah.",
+        prophetDuasKicker: "Supplication and devotion", prophetDuasHeading: "Supplications of the Prophets in the Qur’an",
+        prophetDuasDescription: "Qur’anic supplications attributed to Allah’s prophets, with their chapter and verse references.",
+        dailyPractice: "Your daily practice", adhkarHeading: "Morning and evening remembrance",
+        adhkarDescription: "Read a remembrance and tap its counter to track your progress.",
+        morning: "Morning", evening: "Evening",
+        adhkarNote: "The counter is for convenience and resets when you refresh the page.",
+        storiesKicker: "Lessons and guidance", storiesHeading: "Stories of the Prophets",
+        storiesDescription: "Short reflections on patience, trust in God, and mercy.",
+        footerText: "May this be beneficial, and may God accept it from us and you.",
+        prayerNames: { Fajr: "Fajr", Dhuhr: "Dhuhr", Asr: "Asr", Maghrib: "Maghrib", Isha: "Isha" },
+        nextIn: "in", hours: "hr", minutes: "min", tomorrow: "Tomorrow", noCountdown: "May you be ready for the next prayer",
+        prayerError: "Prayer times could not be loaded. Check your internet connection and try again.",
+        retry: "Try again", dhikrCount: "Tap to count", dhikrDone: "Done",
+        sourceQuran255: "Qur'an, Al-Baqarah 2:255", sourceRepeat: "Repeat three times — morning and evening remembrance",
+        sourceAbuDawud: "Sunan Abi Dawud, 5078 — graded Hasan by Al-Albani",
+        storySource: "The Qur'an", storyAdamTitle: "Adam (peace be upon him)",
+        storyAdam: "The story of Adam teaches repentance and returning to God, whose mercy is open to those who turn to Him.",
+        storyNuhTitle: "Nuh (peace be upon him)",
+        storyNuh: "He called his people with enduring patience, making his story an example of steadfastness and trust in God.",
+        storyIbrahimTitle: "Ibrahim (peace be upon him)",
+        storyIbrahim: "His story shows sincere devotion to God, courage in his message, and trust in God through hardship.",
+        storyYusufTitle: "Yusuf (peace be upon him)",
+        storyYusuf: "His story reminds us of patience, integrity, and forgiveness—and that God's plan brings good, even when its wisdom is hidden.",
+        direction: "ltr", languageButton: "العربية", languageLabel: "التبديل إلى العربية"
+      }
+    };
+
+    const aishaHadiths = [
+      {
+        id: "beloved", title: { ar: "محبة عائشة ومكانتها", en: "Aisha’s place in his heart" },
+        text: {
+          ar: "عن عمرو بن العاص رضي الله عنه قال: سألتُ رسول الله ﷺ: «أيُّ الناس أحبُّ إليك؟» قال: «عائشة». قلتُ: «من الرجال؟» قال: «أبوها».",
+          en: "Amr ibn al-As asked the Prophet ﷺ, “Who is the most beloved of people to you?” He replied, “Aisha.” Amr asked, “And among men?” He replied, “Her father.”"
+        },
+        source: { ar: "صحيح البخاري 3662", en: "Sahih al-Bukhari 3662" },
+        url: "https://sunnah.com/bukhari:3662"
+      },
+      {
+        id: "familiarity", title: { ar: "ملاطفته لعائشة", en: "His gentle familiarity with Aisha" },
+        text: {
+          ar: "قال لي رسول الله ﷺ: «إني لأعلم إذا كنتِ عني راضية وإذا كنتِ عليَّ غضبى». قالت: قلتُ: من أين تعرف ذلك؟ فقال: «إذا كنتِ عني راضية قلتِ: لا ورب محمد، وإذا كنتِ غضبى قلتِ: لا ورب إبراهيم». قالت: قلتُ: أجل والله يا رسول الله، ما أهجر إلا اسمك.",
+          en: "The Messenger of Allah ﷺ told her that he could tell when she was pleased or upset with him. He explained that when pleased she swore by the Lord of Muhammad, and when upset by the Lord of Ibrahim. She replied, “Yes, by Allah, Messenger of Allah; I leave only your name.”"
+        },
+        source: { ar: "صحيح البخاري 5228", en: "Sahih al-Bukhari 5228" },
+        url: "https://sunnah.com/bukhari:5228"
+      },
+      {
+        id: "greeting", title: { ar: "سلام جبريل على عائشة", en: "Gabriel’s greeting to Aisha" },
+        text: {
+          ar: "قال رسول الله ﷺ لعائشة رضي الله عنها: «إن جبريل يقرأ عليك السلام». قالت: فقلتُ: «وعليه السلام ورحمة الله».",
+          en: "The Messenger of Allah ﷺ told Aisha, “Gabriel sends you greetings of peace.” She replied, “And upon him be peace and the mercy of Allah.”"
+        },
+        source: { ar: "صحيح مسلم 2447a", en: "Sahih Muslim 2447a" },
+        url: "https://sunnah.com/muslim:2447a"
+      },
+      {
+        id: "last-days", title: { ar: "إقامته في بيت عائشة", en: "Staying in Aisha’s home" },
+        text: {
+          ar: "في مرضه الذي مات فيه، كان رسول الله ﷺ يسأل: «أين أنا غدًا؟» يريد يوم عائشة، فأذن له أزواجه أن يكون حيث شاء، فكان في بيت عائشة حتى مات عندها.",
+          en: "During his final illness, the Messenger of Allah ﷺ kept asking, “Where shall I be tomorrow?”—meaning Aisha’s day. His wives allowed him to stay wherever he wished, and he stayed in Aisha’s home until he died there."
+        },
+        source: { ar: "صحيح البخاري 5217", en: "Sahih al-Bukhari 5217" },
+        url: "https://sunnah.com/bukhari:5217"
+      },
+      {
+        id: "shared-cup", title: { ar: "مودة في تفاصيل الحياة", en: "Affection in everyday life" },
+        text: {
+          ar: "قالت عائشة رضي الله عنها: كنت أشرب وأنا حائض، ثم أناوله النبي ﷺ، فيضع فاه على موضع فيَّ فيشرب.",
+          en: "Aisha reported that when she drank while menstruating, she would pass the vessel to the Prophet ﷺ, and he would drink from the place where her mouth had been."
+        },
+        source: { ar: "صحيح مسلم 300", en: "Sahih Muslim 300" },
+        url: "https://sunnah.com/muslim:300"
+      },
+      {
+        id: "race", title: { ar: "المسابقة في السفر", en: "A playful race during a journey" },
+        text: {
+          ar: "قالت عائشة رضي الله عنها: سابقتُ النبي ﷺ فسبقته، فلما حملت اللحم سابقني فسبقني، فقال: «هذه بتلك السبقة».",
+          en: "Aisha said that she raced the Prophet ﷺ during a journey and beat him. Later they raced again and he beat her, saying, “This is for that one.”"
+        },
+        source: { ar: "سنن أبي داود 2578 — صححه الألباني", en: "Sunan Abi Dawud 2578 — graded Sahih by Al-Albani" },
+        url: "https://sunnah.com/abudawud:2578"
+      }
+    ];
+
+    const propheticHadiths = [
+      {
+        id: "intentions", title: { ar: "النية أساس العمل", en: "Actions are judged by intentions" },
+        text: {
+          ar: "«إِنَّمَا الأَعْمَالُ بِالنِّيَّاتِ، وَإِنَّمَا لِكُلِّ امْرِئٍ مَا نَوَى».",
+          en: "“Actions are judged by intentions, and every person will have what they intended.”"
+        },
+        source: { ar: "صحيح البخاري 1", en: "Sahih al-Bukhari 1" }, url: "https://sunnah.com/bukhari:1"
+      },
+      {
+        id: "religion-advice", title: { ar: "الدين النصيحة", en: "Religion is sincere counsel" },
+        text: {
+          ar: "قال رسول الله ﷺ: «الدِّينُ النَّصِيحَةُ».",
+          en: "The Messenger of Allah ﷺ said, “Religion is sincere counsel.”"
+        },
+        source: { ar: "صحيح مسلم 55", en: "Sahih Muslim 55" }, url: "https://sunnah.com/muslim:55"
+      },
+      {
+        id: "love-for-brother", title: { ar: "محبة الخير للآخرين", en: "Wishing good for others" },
+        text: {
+          ar: "قال النبي ﷺ: «لَا يُؤْمِنُ أَحَدُكُمْ حَتَّى يُحِبَّ لِأَخِيهِ مَا يُحِبُّ لِنَفْسِهِ».",
+          en: "The Prophet ﷺ said, “None of you truly believes until he loves for his brother what he loves for himself.”"
+        },
+        source: { ar: "صحيح البخاري 13", en: "Sahih al-Bukhari 13" }, url: "https://sunnah.com/bukhari:13"
+      },
+      {
+        id: "safe-muslim", title: { ar: "حفظ اللسان واليد", en: "Keeping others safe" },
+        text: {
+          ar: "قال رسول الله ﷺ: «المُسْلِمُ مَنْ سَلِمَ المُسْلِمُونَ مِنْ لِسَانِهِ وَيَدِهِ».",
+          en: "The Messenger of Allah ﷺ said, “A Muslim is one from whose tongue and hand the Muslims are safe.”"
+        },
+        source: { ar: "صحيح البخاري 10", en: "Sahih al-Bukhari 10" }, url: "https://sunnah.com/bukhari:10"
+      },
+      {
+        id: "speak-good", title: { ar: "قول الخير أو الصمت", en: "Speak good or remain silent" },
+        text: {
+          ar: "قال النبي ﷺ: «مَنْ كَانَ يُؤْمِنُ بِاللَّهِ وَاليَوْمِ الآخِرِ فَلْيَقُلْ خَيْرًا أَوْ لِيَصْمُتْ».",
+          en: "The Prophet ﷺ said, “Whoever believes in Allah and the Last Day should speak good or remain silent.”"
+        },
+        source: { ar: "صحيح البخاري 6018", en: "Sahih al-Bukhari 6018" }, url: "https://sunnah.com/bukhari:6018"
+      },
+      {
+        id: "make-easy", title: { ar: "التيسير والبشارة", en: "Make things easy" },
+        text: {
+          ar: "قال رسول الله ﷺ: «يَسِّرُوا وَلَا تُعَسِّرُوا، وَبَشِّرُوا وَلَا تُنَفِّرُوا».",
+          en: "The Messenger of Allah ﷺ said, “Make things easy and do not make them difficult; give glad tidings and do not drive people away.”"
+        },
+        source: { ar: "صحيح البخاري 69", en: "Sahih al-Bukhari 69" }, url: "https://sunnah.com/bukhari:69"
+      },
+      {
+        id: "mercy", title: { ar: "الرحمة بالخلق", en: "Mercy to creation" },
+        text: {
+          ar: "قال رسول الله ﷺ: «مَنْ لَا يَرْحَمُ لَا يُرْحَمُ».",
+          en: "The Messenger of Allah ﷺ said, “Whoever does not show mercy will not be shown mercy.”"
+        },
+        source: { ar: "صحيح البخاري 6013", en: "Sahih al-Bukhari 6013" }, url: "https://sunnah.com/bukhari:6013"
+      },
+      {
+        id: "kind-word", title: { ar: "الكلمة الطيبة صدقة", en: "A kind word is charity" },
+        text: {
+          ar: "قال النبي ﷺ: «وَالكَلِمَةُ الطَّيِّبَةُ صَدَقَةٌ».",
+          en: "The Prophet ﷺ said, “A kind word is charity.”"
+        },
+        source: { ar: "صحيح البخاري 2989", en: "Sahih al-Bukhari 2989" }, url: "https://sunnah.com/bukhari:2989"
+      },
+      {
+        id: "best-learn-quran", title: { ar: "خير الناس متعلم القرآن ومعلّمه", en: "The best learn and teach the Qur’an" },
+        text: {
+          ar: "قال رسول الله ﷺ: «خَيْرُكُمْ مَنْ تَعَلَّمَ القُرْآنَ وَعَلَّمَهُ».",
+          en: "The Messenger of Allah ﷺ said, “The best of you are those who learn the Qur’an and teach it.”"
+        },
+        source: { ar: "صحيح البخاري 5027", en: "Sahih al-Bukhari 5027" }, url: "https://sunnah.com/bukhari:5027"
+      },
+      {
+        id: "small-regular-deeds", title: { ar: "دوام العمل الصالح", en: "Consistency in good deeds" },
+        text: {
+          ar: "سُئل النبي ﷺ: أيُّ الأعمال أحبُّ إلى الله؟ قال: «أَدْوَمُهَا وَإِنْ قَلَّ».",
+          en: "The Prophet ﷺ was asked which deeds are most beloved to Allah. He said, “Those done consistently, even if they are few.”"
+        },
+        source: { ar: "صحيح البخاري 6464", en: "Sahih al-Bukhari 6464" }, url: "https://sunnah.com/bukhari:6464"
+      },
+      {
+        id: "good-character", title: { ar: "حسن الخلق", en: "Good character" },
+        text: {
+          ar: "قال رسول الله ﷺ: «إِنَّ مِنْ خِيَارِكُمْ أَحْسَنَكُمْ أَخْلَاقًا».",
+          en: "The Messenger of Allah ﷺ said, “The best among you are those with the best character.”"
+        },
+        source: { ar: "صحيح البخاري 3559", en: "Sahih al-Bukhari 3559" }, url: "https://sunnah.com/bukhari:3559"
+      },
+      {
+        id: "god-looks-hearts", title: { ar: "العبرة بالقلب والعمل", en: "The heart and deeds matter" },
+        text: {
+          ar: "قال رسول الله ﷺ: «إِنَّ اللَّهَ لَا يَنْظُرُ إِلَى صُوَرِكُمْ وَأَمْوَالِكُمْ، وَلَكِنْ يَنْظُرُ إِلَى قُلُوبِكُمْ وَأَعْمَالِكُمْ».",
+          en: "The Messenger of Allah ﷺ said, “Allah does not look at your appearance or wealth, but He looks at your hearts and deeds.”"
+        },
+        source: { ar: "صحيح مسلم 2564", en: "Sahih Muslim 2564" }, url: "https://sunnah.com/muslim:2564"
+      }
+    ];
+
+    const prophetDuas = [
+      {
+        id: "adam", title: { ar: "دعاء آدم عليه السلام", en: "Adam’s supplication" },
+        text: {
+          ar: "رَبَّنَا ظَلَمْنَا أَنْفُسَنَا وَإِنْ لَمْ تَغْفِرْ لَنَا وَتَرْحَمْنَا لَنَكُونَنَّ مِنَ الْخَاسِرِينَ",
+          en: "“Our Lord! We have wronged ourselves. If You do not forgive us and have mercy on us, we will certainly be losers.”"
+        },
+        source: { ar: "سورة الأعراف، الآية 23", en: "Qur’an, Al-A’raf 7:23" }, url: "https://quran.com/7/23"
+      },
+      {
+        id: "nuh-forgiveness", title: { ar: "دعاء نوح عليه السلام", en: "Nuh’s supplication" },
+        text: {
+          ar: "رَبِّ إِنِّي أَعُوذُ بِكَ أَنْ أَسْأَلَكَ مَا لَيْسَ لِي بِهِ عِلْمٌ ۖ وَإِلَّا تَغْفِرْ لِي وَتَرْحَمْنِي أَكُنْ مِنَ الْخَاسِرِينَ",
+          en: "“My Lord! I seek refuge in You from asking that of which I have no knowledge. If You do not forgive me and have mercy on me, I will be one of the losers.”"
+        },
+        source: { ar: "سورة هود، الآية 47", en: "Qur’an, Hud 11:47" }, url: "https://quran.com/11/47"
+      },
+      {
+        id: "ibrahim-prayer", title: { ar: "دعاء إبراهيم عليه السلام", en: "Ibrahim’s supplication" },
+        text: {
+          ar: "رَبِّ اجْعَلْنِي مُقِيمَ الصَّلَاةِ وَمِنْ ذُرِّيَّتِي ۚ رَبَّنَا وَتَقَبَّلْ دُعَاءِ ۝ رَبَّنَا اغْفِرْ لِي وَلِوَالِدَيَّ وَلِلْمُؤْمِنِينَ يَوْمَ يَقُومُ الْحِسَابُ",
+          en: "“My Lord! Make me and those of my offspring maintain prayer. Our Lord! Accept my supplication. Our Lord! Forgive me, my parents, and the believers on the Day the judgment comes to pass.”"
+        },
+        source: { ar: "سورة إبراهيم، الآيتان 40–41", en: "Qur’an, Ibrahim 14:40–41" }, url: "https://quran.com/14/40-41"
+      },
+      {
+        id: "ibrahim-acceptance", title: { ar: "دعاء إبراهيم وإسماعيل عليهما السلام", en: "Ibrahim and Ismail’s supplication" },
+        text: {
+          ar: "رَبَّنَا تَقَبَّلْ مِنَّا ۖ إِنَّكَ أَنْتَ السَّمِيعُ الْعَلِيمُ",
+          en: "“Our Lord! Accept this from us. You are indeed the All-Hearing, All-Knowing.”"
+        },
+        source: { ar: "سورة البقرة، الآية 127", en: "Qur’an, Al-Baqarah 2:127" }, url: "https://quran.com/2/127"
+      },
+      {
+        id: "musa-speaking", title: { ar: "دعاء موسى عليه السلام", en: "Musa’s supplication" },
+        text: {
+          ar: "رَبِّ اشْرَحْ لِي صَدْرِي ۝ وَيَسِّرْ لِي أَمْرِي ۝ وَاحْلُلْ عُقْدَةً مِنْ لِسَانِي ۝ يَفْقَهُوا قَوْلِي",
+          en: "“My Lord! Uplift my heart, and make my task easy, and remove the impediment from my speech, so people may understand me.”"
+        },
+        source: { ar: "سورة طه، الآيات 25–28", en: "Qur’an, Ta-Ha 20:25–28" }, url: "https://quran.com/20/25-28"
+      },
+      {
+        id: "musa-need", title: { ar: "دعاء موسى عند الحاجة", en: "Musa’s supplication in need" },
+        text: {
+          ar: "رَبِّ إِنِّي لِمَا أَنْزَلْتَ إِلَيَّ مِنْ خَيْرٍ فَقِيرٌ",
+          en: "“My Lord! I am truly in need of whatever provision You may send to me.”"
+        },
+        source: { ar: "سورة القصص، الآية 24", en: "Qur’an, Al-Qasas 28:24" }, url: "https://quran.com/28/24"
+      },
+      {
+        id: "yunus", title: { ar: "دعاء يونس عليه السلام", en: "Yunus’s supplication" },
+        text: {
+          ar: "لَا إِلَهَ إِلَّا أَنْتَ سُبْحَانَكَ إِنِّي كُنْتُ مِنَ الظَّالِمِينَ",
+          en: "“There is no god worthy of worship except You. Glory be to You! I have certainly done wrong.”"
+        },
+        source: { ar: "سورة الأنبياء، الآية 87", en: "Qur’an, Al-Anbiya 21:87" }, url: "https://quran.com/21/87"
+      },
+      {
+        id: "ayyub", title: { ar: "دعاء أيوب عليه السلام", en: "Ayyub’s supplication" },
+        text: {
+          ar: "أَنِّي مَسَّنِيَ الضُّرُّ وَأَنْتَ أَرْحَمُ الرَّاحِمِينَ",
+          en: "“I have been touched with adversity, and You are the Most Merciful of the merciful.”"
+        },
+        source: { ar: "سورة الأنبياء، الآية 83", en: "Qur’an, Al-Anbiya 21:83" }, url: "https://quran.com/21/83"
+      },
+      {
+        id: "zakariya", title: { ar: "دعاء زكريا عليه السلام", en: "Zakariya’s supplication" },
+        text: {
+          ar: "رَبِّ هَبْ لِي مِنْ لَدُنْكَ ذُرِّيَّةً طَيِّبَةً ۖ إِنَّكَ سَمِيعُ الدُّعَاءِ",
+          en: "“My Lord! Grant me, by Your grace, righteous offspring. You are certainly the Hearer of all prayers.”"
+        },
+        source: { ar: "سورة آل عمران، الآية 38", en: "Qur’an, Ali ‘Imran 3:38" }, url: "https://quran.com/3/38"
+      },
+      {
+        id: "sulayman", title: { ar: "دعاء سليمان عليه السلام", en: "Sulayman’s supplication" },
+        text: {
+          ar: "رَبِّ أَوْزِعْنِي أَنْ أَشْكُرَ نِعْمَتَكَ الَّتِي أَنْعَمْتَ عَلَيَّ وَعَلَى وَالِدَيَّ وَأَنْ أَعْمَلَ صَالِحًا تَرْضَاهُ وَأَدْخِلْنِي بِرَحْمَتِكَ فِي عِبَادِكَ الصَّالِحِينَ",
+          en: "“My Lord! Inspire me to always be grateful for Your favours which You blessed me and my parents with, and to do good deeds that please You. And admit me, by Your mercy, into the company of Your righteous servants.”"
+        },
+        source: { ar: "سورة النمل، الآية 19", en: "Qur’an, An-Naml 27:19" }, url: "https://quran.com/27/19"
+      },
+      {
+        id: "lut", title: { ar: "دعاء لوط عليه السلام", en: "Lut’s supplication" },
+        text: {
+          ar: "رَبِّ نَجِّنِي وَأَهْلِي مِمَّا يَعْمَلُونَ",
+          en: "“My Lord! Save me and my family from what they do.”"
+        },
+        source: { ar: "سورة الشعراء، الآية 169", en: "Qur’an, Ash-Shu’ara 26:169" }, url: "https://quran.com/26/169"
+      },
+      {
+        id: "nuh-parents", title: { ar: "دعاء نوح لوالديه وللمؤمنين", en: "Nuh’s prayer for believers" },
+        text: {
+          ar: "رَبِّ اغْفِرْ لِي وَلِوَالِدَيَّ وَلِمَنْ دَخَلَ بَيْتِيَ مُؤْمِنًا وَلِلْمُؤْمِنِينَ وَالْمُؤْمِنَاتِ",
+          en: "“My Lord! Forgive me, my parents, whoever enters my home as a believer, and the believing men and women.”"
+        },
+        source: { ar: "سورة نوح، الآية 28", en: "Qur’an, Nuh 71:28" }, url: "https://quran.com/71/28"
+      }
+    ];
+
+    const adhkar = [
+      {
+        id: "kursi", count: 1, title: { ar: "آية الكرسي", en: "Ayat al-Kursi" },
+        text: { ar: "اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ ۚ لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ ۚ لَهُ مَا فِي السَّمَاوَاتِ وَمَا فِي الْأَرْضِ ۗ مَن ذَا الَّذِي يَشْفَعُ عِندَهُ إِلَّا بِإِذْنِهِ ۚ يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ ۖ وَلَا يُحِيطُونَ بِشَيْءٍ مِّنْ عِلْمِهِ إِلَّا بِمَا شَاءَ ۚ وَسِعَ كُرْسِيُّهُ السَّمَاوَاتِ وَالْأَرْضَ ۖ وَلَا يَئُودُهُ حِفْظُهُمَا ۚ وَهُوَ الْعَلِيُّ الْعَظِيمُ", en: "Allah—there is no god worthy of worship except Him, the Ever-Living, the Sustainer of all. Neither drowsiness nor sleep overtakes Him. To Him belongs whatever is in the heavens and the earth. Who could intercede with Him without His permission? He knows what is before them and what is behind them, and they grasp none of His knowledge except what He wills. His authority encompasses the heavens and the earth, and preserving them does not tire Him. He is the Most High, the Greatest." },
+        translation: { ar: "تُقرأ آية الكرسي كاملة.", en: "Recite the complete verse." }, sourceKey: "sourceQuran255"
+      },
+      {
+        id: "ikhlas", count: 3, title: { ar: "سورة الإخلاص", en: "Surah Al-Ikhlas" },
+        text: { ar: "قُلْ هُوَ اللَّهُ أَحَدٌ ۝ اللَّهُ الصَّمَدُ ۝ لَمْ يَلِدْ وَلَمْ يُولَدْ ۝ وَلَمْ يَكُن لَّهُ كُفُوًا أَحَدٌ", en: "Say, “He is Allah—One. Allah—the Sustainer. He has never had offspring, nor was He born. And there is none comparable to Him.”" },
+        translation: { ar: "تُقرأ السورة كاملة.", en: "Recite the complete surah." }, sourceKey: "sourceRepeat"
+      },
+      {
+        id: "falaq", count: 3, title: { ar: "سورة الفلق", en: "Surah Al-Falaq" },
+        text: { ar: "قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ ۝ مِن شَرِّ مَا خَلَقَ ۝ وَمِن شَرِّ غَاسِقٍ إِذَا وَقَبَ ۝ وَمِن شَرِّ النَّفَّاثَاتِ فِي الْعُقَدِ ۝ وَمِن شَرِّ حَاسِدٍ إِذَا حَسَدَ", en: "Say, “I seek refuge in the Lord of daybreak, from the evil of what He has created, and from the evil of the night when it grows dark, and from the evil of those who blow on knots, and from the evil of an envier when they envy.”" },
+        translation: { ar: "تُقرأ السورة كاملة.", en: "Recite the complete surah." }, sourceKey: "sourceRepeat"
+      },
+      {
+        id: "nas", count: 3, title: { ar: "سورة الناس", en: "Surah An-Nas" },
+        text: { ar: "قُلْ أَعُوذُ بِرَبِّ النَّاسِ ۝ مَلِكِ النَّاسِ ۝ إِلَٰهِ النَّاسِ ۝ مِن شَرِّ الْوَسْوَاسِ الْخَنَّاسِ ۝ الَّذِي يُوَسْوِسُ فِي صُدُورِ النَّاسِ ۝ مِنَ الْجِنَّةِ وَالنَّاسِ", en: "Say, “I seek refuge in the Lord of humankind, the King of humankind, the God of humankind, from the evil of the whisperer who withdraws, who whispers in the hearts of humankind, from among jinn and humankind.”" },
+        translation: { ar: "تُقرأ السورة كاملة.", en: "Recite the complete surah." }, sourceKey: "sourceRepeat"
+      },
+      {
+        id: "dua", count: 1, title: { ar: "دعاء الصباح والمساء", en: "Morning and evening supplication" },
+        text: { ar: "اللَّهُمَّ بِكَ أَصْبَحْنَا، وَبِكَ أَمْسَيْنَا، وَبِكَ نَحْيَا، وَبِكَ نَمُوتُ، وَإِلَيْكَ النُّشُورُ.", en: "O Allah, by You we enter the morning and by You we enter the evening; by You we live and by You we die, and to You is the resurrection." },
+        translation: { ar: "في المساء: «اللهم بك أمسينا، وبك أصبحنا، وبك نحيا، وبك نموت، وإليك المصير».", en: "In the evening, say: “O Allah, by You we enter the evening and by You we enter the morning; by You we live and by You we die, and to You is the final return.”" },
+        sourceKey: "sourceAbuDawud", eveningOnly: true
+      }
+    ];
+
+    let language = "ar";
+    let activePeriod = "morning";
+    let prayerData;
+    let hijriDateData = null;
+    let nextPrayerMinutes = null;
+    let installPromptEvent = null;
+    let speechUtterance = null;
+    let speechRequestId = 0;
+    let speechStartTimer = null;
+    const defaultSettings = {
+      city: "Cairo",
+      country: "Egypt",
+      theme: "dark",
+      soundEnabled: true,
+      voiceGender: "auto",
+      voiceURI: "",
+      speechRate: 0.85,
+      speechVolume: 1
+    };
+    const settingsStorageKey = "noor-settings-v1";
+    let settings = loadSettings();
+    let prayerTimeZone = Intl.DateTimeFormat().resolvedOptions().timeZone || "Africa/Cairo";
+
+    function loadSettings() {
+      try {
+        const saved = localStorage.getItem(settingsStorageKey);
+        if (!saved) return { ...defaultSettings };
+        const parsed = JSON.parse(saved);
+        if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) return { ...defaultSettings };
+        return {
+          city: typeof parsed.city === "string" && parsed.city.trim() ? parsed.city.trim() : defaultSettings.city,
+          country: typeof parsed.country === "string" && parsed.country.trim() ? parsed.country.trim() : defaultSettings.country,
+          theme: parsed.theme === "light" ? "light" : "dark",
+          soundEnabled: typeof parsed.soundEnabled === "boolean" ? parsed.soundEnabled : defaultSettings.soundEnabled,
+          voiceGender: ["male", "female"].includes(parsed.voiceGender) ? parsed.voiceGender : "auto",
+          voiceURI: typeof parsed.voiceURI === "string" ? parsed.voiceURI : defaultSettings.voiceURI,
+          speechRate: Number.isFinite(parsed.speechRate) ? Math.max(0.65, Math.min(1.2, parsed.speechRate)) : defaultSettings.speechRate,
+          speechVolume: Number.isFinite(parsed.speechVolume) ? Math.max(0, Math.min(1, parsed.speechVolume)) : defaultSettings.speechVolume
+        };
+      } catch (error) {
+        console.warn("Unable to read saved site settings:", error);
+        return { ...defaultSettings };
+      }
+    }
+
+    function applyTheme(theme) {
+      document.documentElement.dataset.theme = theme;
+    }
+
+    function updateAudioVoiceNote() {
+      const note = document.querySelector(".audio-note");
+      if (!note) return;
+      if (settings.voiceGender === "auto") {
+        note.textContent = t("audioVoiceNote");
+        return;
+      }
+      const arabicVoices = "speechSynthesis" in window
+        ? window.speechSynthesis.getVoices().filter((voice) => voice.lang.toLowerCase().startsWith("ar"))
+        : [];
+      const hasMatchingVoice = arabicVoices.some((voice) => genderForVoice(voice) === settings.voiceGender);
+      note.textContent = hasMatchingVoice
+        ? t(settings.voiceGender === "male" ? "audioVoiceNoteMale" : "audioVoiceNoteFemale")
+        : t("audioVoiceNoteUnavailable");
+    }
+
+    function genderForVoice(voice) {
+      const name = voice.name.toLowerCase();
+      if (/female|woman|feminine|hoda|salma|zariyah|fatima|amina|amal|noura|nora/i.test(name)) return "female";
+      if (/male|masculine|hamed|shakir|hamdan|naayf|tarik|zayd|youssef|samir/i.test(name)) return "male";
+      return "unknown";
+    }
+
+    function populateVoiceSelect() {
+      const select = document.getElementById("voiceSelect");
+      if (!select) return;
+      const voices = "speechSynthesis" in window ? window.speechSynthesis.getVoices() : [];
+      const voiceGenderSelect = document.getElementById("voiceGender");
+      const selectedGender = voiceGenderSelect ? voiceGenderSelect.value : settings.voiceGender;
+      const languageVoices = voices
+        .filter((voice) => /^(ar|en)(-|$)/i.test(voice.lang));
+      const availableVoices = languageVoices
+        .filter((voice) => selectedGender === "auto" || ["unknown", selectedGender].includes(genderForVoice(voice)))
+        .sort((first, second) => first.lang.localeCompare(second.lang) || first.name.localeCompare(second.name));
+      select.replaceChildren();
+      const automaticOption = document.createElement("option");
+      automaticOption.value = "";
+      automaticOption.textContent = t("voiceAuto");
+      select.appendChild(automaticOption);
+      availableVoices.forEach((voice) => {
+        const option = document.createElement("option");
+        option.value = voice.voiceURI;
+        option.textContent = `${voice.name} (${voice.lang})`;
+        select.appendChild(option);
+      });
+      const preferredVoiceURI = selectedGender === settings.voiceGender ? settings.voiceURI : "";
+      select.value = availableVoices.some((voice) => voice.voiceURI === preferredVoiceURI) ? preferredVoiceURI : "";
+      const matchingVoices = languageVoices.filter((voice) => genderForVoice(voice) === selectedGender);
+      document.getElementById("voiceAvailability").textContent = selectedGender !== "auto" && matchingVoices.length === 0
+        ? t("voiceGenderUnavailable")
+        : "";
+    }
+
+    function populateSettingsForm() {
+      document.getElementById("settingsCountry").value = settings.country;
+      document.getElementById("settingsCity").value = settings.city;
+      document.getElementById("themeSelect").value = settings.theme;
+      document.getElementById("soundEnabled").checked = settings.soundEnabled;
+      document.getElementById("voiceGender").value = settings.voiceGender;
+      document.getElementById("speechRate").value = String(settings.speechRate);
+      document.getElementById("speechVolume").value = String(settings.speechVolume);
+      document.getElementById("speechRateValue").textContent = settings.speechRate.toFixed(2);
+      document.getElementById("speechVolumeValue").textContent = `${Math.round(settings.speechVolume * 100)}%`;
+      populateVoiceSelect();
+    }
+
+    function t(key) {
+      return translations[language][key];
+    }
+
+    function applyLanguage() {
+      const dict = translations[language];
+      document.documentElement.lang = language;
+      document.documentElement.dir = dict.direction;
+      document.title = language === "ar" ? "نور | رفيقك الإيماني" : "Noor | Your daily faith companion";
+      document.querySelector('meta[property="og:title"]').content = document.title;
+      document.querySelector('meta[property="og:locale"]').content = language === "ar" ? "ar_EG" : "en_US";
+      document.querySelectorAll("[data-i18n]").forEach((element) => {
+        const key = element.dataset.i18n;
+        if (dict[key] !== undefined) element.textContent = dict[key];
+      });
+      document.querySelectorAll("[data-i18n-aria]").forEach((element) => {
+        element.setAttribute("aria-label", dict[element.dataset.i18nAria]);
+      });
+      document.querySelectorAll("[data-i18n-alt]").forEach((element) => {
+        element.setAttribute("alt", dict[element.dataset.i18nAlt]);
+      });
+      document.querySelector(".nav-links").setAttribute("aria-label", language === "ar" ? "التنقل الرئيسي" : "Main navigation");
+      document.querySelector(".adhkar-toolbar").setAttribute("aria-label", language === "ar" ? "اختيار وقت الأذكار" : "Choose remembrance period");
+      document.getElementById("languageToggle").textContent = dict.languageButton;
+      document.getElementById("languageToggle").setAttribute("aria-label", dict.languageLabel);
+      populateVoiceSelect();
+      updateAudioVoiceNote();
+      renderAdhkar();
+      renderAishaHadiths();
+      renderProphetCollections();
+      renderStories();
+      renderPrayerTimes();
+    }
+
+    function renderAishaHadiths() {
+      const list = document.getElementById("aishaHadithList");
+      list.innerHTML = aishaHadiths.map((hadith) => `
+        <article class="aisha-hadith-card">
+          <h3>${hadith.title[language]}</h3>
+          <p class="aisha-hadith-text" lang="${language}" dir="${language === "ar" ? "rtl" : "ltr"}">${hadith.text[language]}</p>
+          <span class="aisha-hadith-source">
+            <a href="${hadith.url}" target="_blank" rel="noopener noreferrer">${hadith.source[language]}</a>
+          </span>
+          <div class="aisha-hadith-actions">
+            <button class="speak-card-button" type="button" data-speak-aisha-hadith="${hadith.id}">${t("listenHadith")}</button>
+          </div>
+        </article>
+      `).join("");
+      list.querySelectorAll("[data-speak-aisha-hadith]").forEach((button) => {
+        button.addEventListener("click", () => {
+          const hadith = aishaHadiths.find((entry) => entry.id === button.dataset.speakAishaHadith);
+          if (hadith) speakText(hadith.text[language], language);
+        });
+      });
+    }
+
+    function renderProphetCollections() {
+      [
+        ["propheticHadithList", propheticHadiths],
+        ["prophetDuasList", prophetDuas]
+      ].forEach(([listId, entries]) => {
+        const list = document.getElementById(listId);
+        list.innerHTML = entries.map((entry) => `
+          <article class="aisha-hadith-card">
+            <h3>${entry.title[language]}</h3>
+            <p class="aisha-hadith-text" lang="${language}" dir="${language === "ar" ? "rtl" : "ltr"}">${entry.text[language]}</p>
+            <span class="aisha-hadith-source">
+              <a href="${entry.url}" target="_blank" rel="noopener noreferrer">${entry.source[language]}</a>
+            </span>
+            <div class="aisha-hadith-actions">
+              <button class="speak-card-button" type="button" data-speak-prophet-card="${entry.id}">${t("listenHadith")}</button>
+            </div>
+          </article>
+        `).join("");
+        list.querySelectorAll("[data-speak-prophet-card]").forEach((button) => {
+          button.addEventListener("click", () => {
+            const entry = entries.find((item) => item.id === button.dataset.speakProphetCard);
+            if (entry) speakText(entry.text[language], language);
+          });
+        });
+      });
+    }
+
+    function renderAdhkar() {
+      const list = document.getElementById("adhkarList");
+      const entries = adhkar.filter((item) => !(activePeriod === "morning" && item.eveningOnly));
+      list.innerHTML = entries.map((item) => `
+        <article class="dhikr-card">
+          <div>
+            <h3 class="dhikr-title">${item.title[language]}</h3>
+            <p class="dhikr-text" lang="${language}" dir="${language === "ar" ? "rtl" : "ltr"}">${item.text[language]}</p>
+            <p class="dhikr-translation">${item.translation[language]}</p>
+            <span class="dhikr-source">${t(item.sourceKey)}</span>
+          </div>
+          <div class="dhikr-actions">
+            <button class="speak-card-button" type="button" data-speak-dhikr="${item.id}" aria-label="${t("listen")}: ${item.title[language]}">${t("listen")}</button>
+            <button class="count-button" type="button" data-count="${item.count}" data-current="0" aria-label="${t("dhikrCount")}: ${item.title[language]}" title="${t("dhikrCount")}">0/${item.count}</button>
+          </div>
+        </article>
+      `).join("");
+      list.querySelectorAll(".count-button").forEach((button) => {
+        button.addEventListener("click", () => {
+          const current = Number(button.dataset.current) + 1;
+          const goal = Number(button.dataset.count);
+          button.dataset.current = String(current);
+          button.textContent = current >= goal ? t("dhikrDone") : `${current}/${goal}`;
+          button.disabled = current >= goal;
+          if (current >= goal) button.setAttribute("aria-label", t("dhikrDone"));
+        });
+        list.querySelectorAll("[data-speak-dhikr]").forEach((button) => {
+          button.addEventListener("click", () => {
+            const item = adhkar.find((entry) => entry.id === button.dataset.speakDhikr);
+            if (item) speakText(item.text[language], language);
+          });
+        });
+      });
+    }
+
+    function renderStories() {
+      const stories = [
+        ["✦", "storyAdamTitle", "storyAdam"],
+        ["⌁", "storyNuhTitle", "storyNuh"],
+        ["☼", "storyIbrahimTitle", "storyIbrahim"],
+        ["❋", "storyYusufTitle", "storyYusuf"]
+      ];
+      document.getElementById("storiesGrid").innerHTML = stories.map(([icon, title, text]) => `
+        <article class="story-card">
+          <span class="story-icon" aria-hidden="true">${icon}</span>
+          <h3>${t(title)}</h3>
+          <p>${t(text)}</p>
+          <span class="story-source">${t("storySource")}</span>
+          <div><button class="speak-card-button" type="button" data-speak-story="${text}">${t("listen")}</button></div>
+        </article>
+      `).join("");
+      document.querySelectorAll("[data-speak-story]").forEach((button) => {
+        button.addEventListener("click", () => speakText(t(button.dataset.speakStory), language));
+      });
+    }
+
+    function setAudioStatus(message) {
+      document.getElementById("audioStatus").textContent = message;
+    }
+
+    function speakText(text, speechLanguage, automatic) {
+      if (!settings.soundEnabled) {
+        setAudioStatus(t("audioDisabled"));
+        return;
+      }
+      if (!("speechSynthesis" in window) || !("SpeechSynthesisUtterance" in window)) {
+        setAudioStatus(t("audioUnsupported"));
+        return;
+      }
+      if (speechStartTimer) window.clearTimeout(speechStartTimer);
+      const requestId = ++speechRequestId;
+      window.speechSynthesis.cancel();
+      speechUtterance = new SpeechSynthesisUtterance(text);
+      speechUtterance.lang = speechLanguage === "ar" ? "ar-EG" : "en-US";
+      speechUtterance.rate = settings.speechRate;
+      speechUtterance.volume = settings.speechVolume;
+      speechUtterance.pitch = 1;
+      const voices = window.speechSynthesis.getVoices();
+      const languageVoices = voices.filter((voice) => voice.lang.toLowerCase().startsWith(speechLanguage));
+      const arabicVoices = voices.filter((voice) => voice.lang.toLowerCase().startsWith("ar"));
+      const maleArabicVoice = arabicVoices.find((voice) => genderForVoice(voice) === "male");
+      const selectedVoice = voices.find((voice) => {
+        const gender = genderForVoice(voice);
+        return voice.voiceURI === settings.voiceURI
+          && voice.lang.toLowerCase().startsWith(speechLanguage)
+          && (settings.voiceGender === "auto" || gender === settings.voiceGender || gender === "unknown");
+      });
+      const genderVoice = settings.voiceGender === "auto"
+        ? null
+        : languageVoices.find((voice) => genderForVoice(voice) === settings.voiceGender);
+      if (settings.voiceGender !== "auto" && !selectedVoice && !genderVoice) {
+        setAudioStatus(t("voiceGenderUnavailable"));
+        return;
+      }
+      const preferredVoice = selectedVoice || genderVoice || (speechLanguage === "ar"
+        ? maleArabicVoice
+          || arabicVoices.find((voice) => voice.lang.toLowerCase() === speechUtterance.lang.toLowerCase())
+          || arabicVoices[0]
+        : languageVoices[0]);
+      if (preferredVoice) speechUtterance.voice = preferredVoice;
+      speechUtterance.onstart = () => {
+        if (requestId !== speechRequestId) return;
+        if (speechStartTimer) window.clearTimeout(speechStartTimer);
+        speechStartTimer = null;
+        document.getElementById("stopAudioButton").disabled = false;
+        setAudioStatus(t("audioSpeaking"));
+      };
+      speechUtterance.onend = () => {
+        if (requestId !== speechRequestId) return;
+        if (speechStartTimer) window.clearTimeout(speechStartTimer);
+        speechStartTimer = null;
+        document.getElementById("stopAudioButton").disabled = true;
+        setAudioStatus("");
+      };
+      speechUtterance.onerror = (event) => {
+        if (requestId !== speechRequestId) return;
+        if (speechStartTimer) window.clearTimeout(speechStartTimer);
+        speechStartTimer = null;
+        document.getElementById("stopAudioButton").disabled = true;
+        setAudioStatus(automatic && event.error === "not-allowed" ? t("audioTapToStart") : t("audioError"));
+      };
+      window.speechSynthesis.speak(speechUtterance);
+      if (automatic) {
+        speechStartTimer = window.setTimeout(() => {
+          if (requestId === speechRequestId && !window.speechSynthesis.speaking) {
+            setAudioStatus(t("audioTapToStart"));
+          }
+        }, 1800);
+      }
+    }
+
+    function dateStringForTimeZone(offsetDays, timeZone) {
+      const now = new Date();
+      const parts = new Intl.DateTimeFormat("en-GB", {
+        timeZone: timeZone || prayerTimeZone, day: "2-digit", month: "2-digit", year: "numeric"
+      }).formatToParts(now);
+      const dateParts = {};
+      parts.forEach((part) => { if (part.type !== "literal") dateParts[part.type] = part.value; });
+      const date = new Date(Date.UTC(Number(dateParts.year), Number(dateParts.month) - 1, Number(dateParts.day) + offsetDays));
+      return `${String(date.getUTCDate()).padStart(2, "0")}-${String(date.getUTCMonth() + 1).padStart(2, "0")}-${date.getUTCFullYear()}`;
+    }
+
+    function locationClockMinutes() {
+      const parts = new Intl.DateTimeFormat("en-GB", {
+        timeZone: prayerTimeZone, hour: "2-digit", minute: "2-digit", hourCycle: "h23"
+      }).formatToParts(new Date());
+      const values = {};
+      parts.forEach((part) => { if (part.type !== "literal") values[part.type] = part.value; });
+      return Number(values.hour) * 60 + Number(values.minute);
+    }
+
+    function locationClockSeconds() {
+      const parts = new Intl.DateTimeFormat("en-GB", {
+        timeZone: prayerTimeZone, second: "2-digit"
+      }).formatToParts(new Date());
+      const second = parts.find((part) => part.type === "second");
+      return Number(second.value);
+    }
+
+    function formatPrayerDate() {
+      return new Intl.DateTimeFormat(language === "ar" ? "ar-EG" : "en-GB", {
+        timeZone: prayerTimeZone, weekday: "long", year: "numeric", month: "long", day: "numeric"
+      }).format(new Date());
+    }
+
+    function formatHijriDate() {
+      if (hijriDateData && hijriDateData.day && hijriDateData.month) {
+        const monthName = language === "ar"
+          ? (hijriDateData.month.ar || hijriDateData.month.en)
+          : (hijriDateData.month.en || hijriDateData.month.ar);
+        const yearName = String(hijriDateData.year || "");
+        const dayName = language === "ar"
+          ? String(hijriDateData.day).replace(/\d+/g, (number) => new Intl.NumberFormat("ar-EG").format(Number(number)))
+          : String(hijriDateData.day);
+        return `${dayName} ${monthName} ${yearName} هـ`;
+      }
+      const parts = new Intl.DateTimeFormat(language === "ar" ? "ar-SA-u-ca-islamic" : "en-u-ca-islamic", {
+        timeZone: prayerTimeZone, day: "numeric", month: "long", year: "numeric"
+      }).formatToParts(new Date());
+      const values = {};
+      parts.forEach((part) => { if (part.type !== "literal") values[part.type] = part.value; });
+      return `${values.day} ${values.month} ${values.year}${language === "ar" ? " هـ" : ""}`;
+    }
+
+    function formatPrayerTime(value) {
+      const time = String(value).match(/^(\d{1,2}):(\d{2})/);
+      if (!time) return value;
+      const date = new Date(Date.UTC(2000, 0, 1, Number(time[1]), Number(time[2])));
+      return new Intl.DateTimeFormat(language === "ar" ? "ar-EG" : "en-GB", {
+        timeZone: "UTC", hour: "numeric", minute: "2-digit", hour12: language === "en"
+      }).format(date);
+    }
+
+    function renderPrayerTimes() {
+      document.getElementById("locationName").textContent = `${settings.city}, ${settings.country}`;
+      document.getElementById("prayerDate").textContent = formatPrayerDate();
+      document.getElementById("hijriDate").textContent = formatHijriDate();
+      document.querySelectorAll(".hijri-month").forEach((monthElement) => {
+        const isCurrent = hijriDateData && hijriDateData.month &&
+          Number(monthElement.dataset.hijriMonth) === Number(hijriDateData.month.number);
+        monthElement.classList.toggle("is-current", Boolean(isCurrent));
+      });
+      if (!prayerData) return;
+      const prayerKeys = ["Fajr", "Dhuhr", "Asr", "Maghrib", "Isha"];
+      const minutesNow = locationClockMinutes();
+      const upcoming = prayerKeys.find((key) => {
+        const match = String(prayerData[key]).match(/^(\d{1,2}):(\d{2})/);
+        return match && Number(match[1]) * 60 + Number(match[2]) > minutesNow;
+      });
+      nextPrayerMinutes = null;
+      if (upcoming) {
+        const match = String(prayerData[upcoming]).match(/^(\d{1,2}):(\d{2})/);
+        nextPrayerMinutes = Number(match[1]) * 60 + Number(match[2]);
+      }
+      document.getElementById("prayerGrid").innerHTML = prayerKeys.map((key) => `
+        <div class="prayer-time${key === upcoming ? " is-next" : ""}">
+          <span>${t("prayerNames")[key]}</span>
+          <strong>${formatPrayerTime(prayerData[key])}</strong>
+        </div>
+      `).join("");
+      if (upcoming) {
+        document.getElementById("nextPrayerName").textContent = `${t("prayerNames")[upcoming]} · ${formatPrayerTime(prayerData[upcoming])}`;
+      } else {
+        document.getElementById("nextPrayerName").textContent = `${t("tomorrow")} ${t("prayerNames").Fajr}`;
+      }
+      updateCountdown();
+    }
+
+    function updateCountdown() {
+      const countdown = document.getElementById("countdown");
+      if (nextPrayerMinutes === null) {
+        countdown.textContent = t("noCountdown");
+        return;
+      }
+      const remaining = nextPrayerMinutes * 60 - locationClockMinutes() * 60 - locationClockSeconds();
+      if (remaining <= 0) {
+        loadPrayerTimes();
+        return;
+      }
+      const hours = Math.floor(remaining / 3600);
+      const minutes = Math.floor((remaining % 3600) / 60);
+      countdown.textContent = `${t("nextIn")} ${hours ? `${hours} ${t("hours")} ` : ""}${minutes} ${t("minutes")}`;
+    }
+
+    function prayerMethodForCountry(country) {
+      const normalizedCountry = country.trim().toLowerCase();
+      if (normalizedCountry === "egypt" || normalizedCountry === "مصر") return 5;
+      if (["saudi arabia", "saudi", "السعودية", "المملكة العربية السعودية"].includes(normalizedCountry)) return 4;
+      return 3;
+    }
+
+    async function requestPrayerData(date) {
+      const parameters = new URLSearchParams({
+        city: settings.city,
+        country: settings.country,
+        method: String(prayerMethodForCountry(settings.country))
+      });
+      const response = await fetch(`https://api.aladhan.com/v1/timingsByCity/${date}?${parameters.toString()}`);
+      if (!response.ok) throw new Error(`Prayer time service returned ${response.status}`);
+      const result = await response.json();
+      if (result.code !== 200 || !result.data || !result.data.timings) {
+        throw new Error("Prayer time service returned an invalid response");
+      }
+      return result.data;
+    }
+
+    async function loadPrayerTimes() {
+      const grid = document.getElementById("prayerGrid");
+      const name = document.getElementById("nextPrayerName");
+      const requestDate = dateStringForTimeZone(0, prayerTimeZone);
+      nextPrayerMinutes = null;
+      document.getElementById("locationName").textContent = `${settings.city}, ${settings.country}`;
+      name.textContent = t("loading");
+      document.getElementById("countdown").textContent = "";
+      grid.innerHTML = `<p class="prayer-status" id="prayerStatus">${t("loading")}</p>`;
+      try {
+        let locationData = await requestPrayerData(requestDate);
+        if (locationData.meta && typeof locationData.meta.timezone === "string") {
+          prayerTimeZone = locationData.meta.timezone;
+          const localDate = dateStringForTimeZone(0, prayerTimeZone);
+          if (localDate !== requestDate) locationData = await requestPrayerData(localDate);
+          if (locationData.meta && typeof locationData.meta.timezone === "string") {
+            prayerTimeZone = locationData.meta.timezone;
+          }
+        }
+        prayerData = locationData.timings;
+        hijriDateData = locationData.date && locationData.date.hijri ? locationData.date.hijri : null;
+        renderPrayerTimes();
+      } catch (error) {
+        prayerData = null;
+        hijriDateData = null;
+        nextPrayerMinutes = null;
+        console.error("Unable to load prayer times for the selected location:", error);
+        grid.innerHTML = `<p class="prayer-status" role="alert">${t("prayerError")} <button class="text-link" id="retryPrayer" type="button">${t("retry")}</button></p>`;
+        name.textContent = t("prayerError");
+        document.getElementById("countdown").textContent = "";
+        document.getElementById("retryPrayer").addEventListener("click", loadPrayerTimes);
+      }
+    }
+
+    document.getElementById("languageToggle").addEventListener("click", () => {
+      language = language === "ar" ? "en" : "ar";
+      applyLanguage();
+    });
+    document.getElementById("settingsButton").addEventListener("click", () => {
+      populateSettingsForm();
+      document.getElementById("settingsMessage").textContent = "";
+      document.getElementById("settingsDialog").showModal();
+    });
+    document.getElementById("settingsClose").addEventListener("click", () => {
+      document.getElementById("settingsDialog").close();
+    });
+    document.getElementById("settingsCancel").addEventListener("click", () => {
+      document.getElementById("settingsDialog").close();
+    });
+    document.getElementById("settingsForm").addEventListener("submit", (event) => {
+      event.preventDefault();
+      const nextSettings = {
+        city: document.getElementById("settingsCity").value.trim(),
+        country: document.getElementById("settingsCountry").value.trim(),
+        theme: document.getElementById("themeSelect").value === "light" ? "light" : "dark",
+        soundEnabled: document.getElementById("soundEnabled").checked,
+        voiceGender: document.getElementById("voiceGender").value,
+        voiceURI: document.getElementById("voiceSelect").value,
+        speechRate: Number(document.getElementById("speechRate").value),
+        speechVolume: Number(document.getElementById("speechVolume").value)
+      };
+      if (!nextSettings.city || !nextSettings.country) {
+        document.getElementById("settingsMessage").textContent = t("locationRequired");
+        return;
+      }
+      const locationChanged = nextSettings.city !== settings.city || nextSettings.country !== settings.country;
+      try {
+        localStorage.setItem(settingsStorageKey, JSON.stringify(nextSettings));
+      } catch (error) {
+        console.error("Unable to save site settings:", error);
+        document.getElementById("settingsMessage").textContent = t("settingsSaveError");
+        return;
+      }
+      settings = nextSettings;
+      applyTheme(settings.theme);
+      updateAudioVoiceNote();
+      document.getElementById("settingsMessage").textContent = t("settingsSaved");
+      if (!settings.soundEnabled && "speechSynthesis" in window) {
+        speechRequestId += 1;
+        if (speechStartTimer) window.clearTimeout(speechStartTimer);
+        speechStartTimer = null;
+        window.speechSynthesis.cancel();
+        document.getElementById("stopAudioButton").disabled = true;
+      }
+      if (locationChanged) {
+        prayerTimeZone = Intl.DateTimeFormat().resolvedOptions().timeZone || "Africa/Cairo";
+        prayerData = null;
+        loadPrayerTimes();
+      } else {
+        renderPrayerTimes();
+      }
+    });
+    document.getElementById("speechRate").addEventListener("input", (event) => {
+      document.getElementById("speechRateValue").textContent = Number(event.target.value).toFixed(2);
+    });
+    document.getElementById("speechVolume").addEventListener("input", (event) => {
+      document.getElementById("speechVolumeValue").textContent = `${Math.round(Number(event.target.value) * 100)}%`;
+    });
+    document.getElementById("voiceGender").addEventListener("change", () => {
+      populateVoiceSelect();
+    });
+    if ("speechSynthesis" in window) {
+      window.speechSynthesis.addEventListener("voiceschanged", () => {
+        populateVoiceSelect();
+        updateAudioVoiceNote();
+      });
+    }
+    document.getElementById("salawatButton").addEventListener("click", () => {
+      speakText(language === "ar" ? "صلّوا على النبي محمد ﷺ." : "Send blessings upon Prophet Muhammad.", language);
+    });
+    document.getElementById("speakHadith").addEventListener("click", () => {
+      speakText(t("hadithText"), language);
+    });
+    document.getElementById("stopAudioButton").addEventListener("click", () => {
+      speechRequestId += 1;
+      if (speechStartTimer) window.clearTimeout(speechStartTimer);
+      speechStartTimer = null;
+      if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+      document.getElementById("stopAudioButton").disabled = true;
+      setAudioStatus(t("audioStopped"));
+    });
+    document.getElementById("installButton").addEventListener("click", async () => {
+      const status = document.getElementById("installStatus");
+      if (!installPromptEvent) {
+        status.textContent = window.isSecureContext ? t("installInstructions") : t("installUnavailable");
+        return;
+      }
+      installPromptEvent.prompt();
+      const choice = await installPromptEvent.userChoice;
+      status.textContent = choice.outcome === "accepted" ? (language === "ar" ? "تم تثبيت نور." : "Noor was installed.") : t("installInstructions");
+      installPromptEvent = null;
+    });
+    document.querySelectorAll(".tab-button").forEach((button) => {
+      button.addEventListener("click", () => {
+        activePeriod = button.dataset.period;
+        document.querySelectorAll(".tab-button").forEach((tab) => tab.setAttribute("aria-selected", String(tab === button)));
+        renderAdhkar();
+      });
+    });
+    document.getElementById("refreshPrayer").addEventListener("click", loadPrayerTimes);
+    window.addEventListener("beforeinstallprompt", (event) => {
+      event.preventDefault();
+      installPromptEvent = event;
+    });
+    window.addEventListener("appinstalled", () => {
+      document.getElementById("installStatus").textContent = language === "ar" ? "تم تثبيت نور على جهازك." : "Noor is installed on your device.";
+      installPromptEvent = null;
+    });
+    const isLocalhost = ["localhost", "127.0.0.1"].includes(window.location.hostname);
+    if ("serviceWorker" in navigator && (window.location.protocol === "https:" || isLocalhost)) {
+      navigator.serviceWorker.register("./service-worker.js").catch((error) => {
+        console.error("Unable to register the offline app worker:", error);
+      });
+    }
+    applyTheme(settings.theme);
+    populateSettingsForm();
+    applyLanguage();
+    loadPrayerTimes();
+    window.setInterval(updateCountdown, 30000);
+    window.addEventListener("load", () => {
+      if (settings.soundEnabled) speakText("صلّوا على النبي محمد ﷺ.", "ar", true);
+    }, { once: true });
+  </script>
+</body>
+</html>
